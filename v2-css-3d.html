@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antique Parchment Scroll · 3D</title>
+
+  <!-- Antique & Calligraphy Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ink-color: #362211;
+      --roller-h: 80px;
+      --pw: min(86vw, 680px);   /* parchment width */
+      --rw: min(94vw, 760px);   /* roller width */
+    }
+
+    @media (max-width: 600px) {
+      :root { --roller-h: 62px; }
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh; /* no jump when the mobile address bar hides */
+      background:
+        radial-gradient(circle at 50% 46%, rgba(174, 118, 52, 0.24) 0%, rgba(46, 28, 13, 0.4) 38%, rgba(8, 6, 5, 0.98) 82%),
+        #070504;
+      color: #e8dcc8;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 0.75rem 2.25rem;
+      position: relative;
+    }
+
+    /* Warm flickering candlelight aura */
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 52% 54% at 50% 48%, rgba(235, 168, 76, 0.16) 0%, rgba(180, 108, 36, 0.06) 46%, transparent 76%);
+      animation: candleFlicker 5.2s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes candleFlicker {
+      0%   { opacity: 0.72; transform: scale(0.98); }
+      35%  { opacity: 1;    transform: scale(1.02); }
+      70%  { opacity: 0.84; transform: scale(0.99); }
+      100% { opacity: 0.96; transform: scale(1.01); }
+    }
+
+    /* Floating golden candlelit embers */
+    .embers-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .ember {
+      position: absolute;
+      bottom: -12px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fff3c4 0%, #f5b953 45%, rgba(217, 119, 32, 0) 75%);
+      box-shadow: 0 0 8px rgba(245, 185, 83, 0.75);
+      opacity: 0;
+      animation: floatEmber linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatEmber {
+      0%   { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+      15%  { opacity: 0.85; }
+      65%  { opacity: 0.55; }
+      100% { transform: translate3d(var(--drift, 28px), -105vh, 0) scale(1.1); opacity: 0; }
+    }
+
+    /* ================= STAGE ================= */
+    .stage-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .stage-wrapper.ready { opacity: 1; }
+
+    /* The stage always reserves the full open size, so nothing jumps while the
+       scroll opens. The rollers move with transforms and the paper is revealed
+       with clip-path: both are cheap for the browser to animate. */
+    .scroll-stage {
+      position: relative;
+      width: var(--rw);
+      padding: calc(var(--roller-h) / 2) 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ================= ROLLERS ================= */
+    .roller-assembly {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: var(--roller-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .roller-top { top: 0; }
+    .roller-bottom { bottom: 0; }
+
+    /* Soft shadow each roller casts onto the open parchment */
+    .roller-assembly::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: var(--pw);
+      height: 30px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      opacity: var(--sh, 0);
+      z-index: -1;
+    }
+
+    .roller-top::after {
+      top: 86%;
+      background: linear-gradient(rgba(38, 20, 6, 0.55), rgba(38, 20, 6, 0));
+    }
+
+    .roller-bottom::after {
+      bottom: 86%;
+      background: linear-gradient(to top, rgba(38, 20, 6, 0.55), rgba(38, 20, 6, 0));
+    }
+
+    /* Carved bronze finial handles */
+    .finial {
+      width: 11%;
+      min-width: 42px;
+      max-width: 78px;
+      height: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 24;
+      overflow: hidden;
+    }
+
+    .finial svg { width: 100%; height: 100%; display: block; }
+    .finial-right { transform: scaleX(-1); }
+
+    /* Moving sheen over the finials shows the spindle turning */
+    .finial-spin-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      /* only paint the sheen on the knob itself */
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 76'%3E%3Cg fill='%23000'%3E%3Cpath d='M4,38 C4,34 10,31 18,30 L18,46 C10,45 4,42 4,38 Z'/%3E%3Crect x='17' y='27' width='6' height='22' rx='2.5'/%3E%3Cpath d='M23,28 L35,24 L35,52 L23,48 Z'/%3E%3Crect x='35' y='13' width='11' height='50' rx='5'/%3E%3Cpath d='M46,6 C54,6 64,12 68,14 L68,62 C64,64 54,70 46,70 Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 76'%3E%3Cg fill='%23000'%3E%3Cpath d='M4,38 C4,34 10,31 18,30 L18,46 C10,45 4,42 4,38 Z'/%3E%3Crect x='17' y='27' width='6' height='22' rx='2.5'/%3E%3Cpath d='M23,28 L35,24 L35,52 L23,48 Z'/%3E%3Crect x='35' y='13' width='11' height='50' rx='5'/%3E%3Cpath d='M46,6 C54,6 64,12 68,14 L68,62 C64,64 54,70 46,70 Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+      opacity: 0.55;
+      background: repeating-linear-gradient(180deg,
+        rgba(255, 234, 184, 0.55) 0px, rgba(255, 234, 184, 0.55) 3px,
+        rgba(46, 26, 10, 0.45) 3px, rgba(46, 26, 10, 0.45) 9px);
+      background-size: 100% 36px;
+      mix-blend-mode: overlay;
+    }
+
+    /* Rolled parchment barrel */
+    .roller-cylinder {
+      position: relative;
+      flex: 1;
+      height: 82%;
+      border-radius: 7px;
+      background-color: #d9b67e;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
+    }
+
+    .roller-shading {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(180deg,
+        rgba(42, 24, 9, 0.85) 0%, rgba(110, 72, 32, 0.42) 12%, rgba(255, 246, 224, 0.25) 32%,
+        rgba(255, 250, 236, 0.48) 45%, rgba(220, 182, 126, 0.12) 64%, rgba(95, 60, 25, 0.52) 86%,
+        rgba(38, 21, 7, 0.88) 100%);
+      box-shadow:
+        inset 18px 0 22px -6px rgba(56, 31, 10, 0.78),
+        inset -18px 0 22px -6px rgba(56, 31, 10, 0.78);
+    }
+
+    /* Tall repeating surface that moves to simulate the cylinder turning */
+    .roller-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 300%;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      transform: translate3d(0, -33.3333%, 0);
+    }
+
+    .roller-tile {
+      position: relative;
+      width: 100%;
+      height: 33.3333%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        repeating-linear-gradient(180deg, rgba(92, 58, 26, 0.08) 0px, rgba(92, 58, 26, 0.08) 2px, transparent 2px, transparent 11px),
+        linear-gradient(90deg, #9e723d 0%, #dfc08d 12%, #f5e4c3 50%, #dfc08d 88%, #9e723d 100%);
+      border-bottom: 1px solid rgba(90, 56, 24, 0.28);
+    }
+
+    .roller-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 15px;
+      background: radial-gradient(circle at 50% 50%, #f5dfb2 0%, #c89d5c 45%, #5b391a 78%, transparent 82%) 0 0 / 13px 13px repeat-y;
+      background-color: rgba(74, 46, 20, 0.45);
+      border-left: 1px solid rgba(68, 40, 16, 0.65);
+      border-right: 1px solid rgba(68, 40, 16, 0.65);
+      opacity: 0.92;
+    }
+
+    .roller-band.left { left: 6.5%; }
+    .roller-band.right { right: 6.5%; }
+
+    .roller-crest {
+      width: 48%;
+      max-width: 240px;
+      height: 86%;
+      opacity: 0.88;
+      pointer-events: none;
+    }
+
+    .roller-bottom .roller-crest { transform: scaleY(-1); }
+
+    /* ================= PARCHMENT ================= */
+    .paper {
+      position: relative;
+      width: var(--pw);
+      z-index: 10;
+    }
+
+    /* Drop shadow under the open paper (scaled, not resized, so it's cheap) */
+    .paper-shadow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 2%;
+      right: 2%;
+      box-shadow: 0 28px 50px rgba(0, 0, 0, 0.72), 0 10px 18px rgba(0, 0, 0, 0.45);
+      transform: scaleY(0);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .parchment-sheet {
+      position: relative;
+      width: 100%;
+      min-height: 490px;
+      padding: 3.1rem 4.2rem 3.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      clip-path: inset(50% 0 50% 0);
+      -webkit-clip-path: inset(50% 0 50% 0);
+      will-change: clip-path;
+      background-color: #ecd7b0;
+      background-image:
+        radial-gradient(ellipse at 20% 26%, rgba(168, 120, 62, 0.24) 0%, transparent 52%),
+        radial-gradient(ellipse at 80% 70%, rgba(154, 106, 52, 0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 48%, rgba(255, 248, 232, 0.48) 0%, transparent 66%),
+        linear-gradient(90deg, #6b441d 0%, #a97b43 4.2%, #dfc08d 11%, #f4e4c4 28%, #f7e9cd 50%, #f1dfb9 72%, #d9b782 89%, #a3753f 95.8%, #663f1a 100%);
+    }
+
+    @media (max-width: 600px) {
+      .parchment-sheet {
+        min-height: 430px;
+        padding: 2.35rem 2.25rem 2.45rem;
+      }
+    }
+
+    /* Paper grain: drawn once as an image instead of a live SVG filter */
+    .parchment-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.28;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      background-size: 420px 420px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='5' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff4dc' surfaceScale='1.6'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .side-filigree {
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      width: 48px;
+      height: calc(100% - 28px);
+      pointer-events: none;
+      opacity: 0.74;
+    }
+
+    .side-filigree.left { left: 12px; }
+    .side-filigree.right { right: 12px; transform: scaleX(-1); }
+
+    @media (max-width: 600px) {
+      .side-filigree { width: 28px; }
+      .side-filigree.left { left: 5px; }
+      .side-filigree.right { right: 5px; }
+    }
+
+    /* ================= CALLIGRAPHY TEXT ================= */
+    .scroll-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      text-align: center;
+      color: var(--ink-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .scroll-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(1.35rem, 3.6vw, 2.05rem);
+      line-height: 1.3;
+      color: #2f1b0c;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 0 rgba(255, 245, 224, 0.55);
+      margin: 0 0 0.55rem;
+    }
+
+    .scroll-divider {
+      width: 180px;
+      height: 18px;
+      margin: 0.2rem auto 1.25rem;
+      opacity: 0.8;
+    }
+
+    .scroll-body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.08rem, 2.4vw, 1.3rem);
+      line-height: 1.72;
+      font-weight: 600;
+      color: #3a2412;
+      max-width: 470px;
+      text-align: center;
+    }
+
+    .scroll-body p { margin: 0 0 0.95rem; }
+    .scroll-body p:last-child { margin-bottom: 0; }
+
+    .scroll-signature-wrap {
+      margin-top: 1.55rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .scroll-signature {
+      font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+      font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+      color: #2c180a;
+      line-height: 1.1;
+    }
+
+    .wax-seal {
+      width: 46px;
+      height: 46px;
+      filter: drop-shadow(0 3px 4px rgba(42, 18, 8, 0.45));
+    }
+
+    /* Ink reveal: slow to appear, quick to fade when rolling up */
+    .ink-item {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(2.5px);
+      transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .ink-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease;
+    }
+
+    .measuring .ink-item {
+      transform: none !important;
+      transition: none !important;
+    }
+
+    /* ================= CONTROL BAR ================= */
+    .control-bar {
+      position: relative;
+      z-index: 30;
+      margin-top: 1.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .scroll-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.56rem 1.12rem;
+      border-radius: 9999px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      color: #ead7b7;
+      background: rgba(30, 21, 14, 0.84);
+      border: 1px solid rgba(200, 157, 84, 0.42);
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .scroll-btn:hover {
+      background: rgba(62, 43, 25, 0.94);
+      border-color: rgba(226, 185, 112, 0.78);
+      color: #fff4df;
+      transform: translateY(-1px);
+    }
+
+    .scroll-btn:active { transform: translateY(0); }
+
+    .scroll-btn:focus-visible {
+      outline: 2px solid #e2b970;
+      outline-offset: 2px;
+    }
+
+    .scroll-btn.whatsapp-btn {
+      border-color: rgba(74, 222, 128, 0.42);
+      color: #dcfce7;
+    }
+
+    .scroll-btn.whatsapp-btn:hover {
+      background: rgba(20, 68, 38, 0.92);
+      border-color: rgba(74, 222, 128, 0.8);
+      color: #ffffff;
+    }
+
+    /* ================= EDIT MODAL ================= */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 28rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: #1a130d;
+      padding: 1.5rem;
+      color: #fffbeb;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 1.25rem;
+      color: #fde68a;
+    }
+
+    .modal-x {
+      background: none;
+      border: 0;
+      color: rgba(253, 230, 138, 0.7);
+      font-size: 1.6rem;
+      line-height: 1;
+      min-width: 44px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .field { margin-bottom: 1rem; }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      color: rgba(253, 230, 138, 0.8);
+      margin-bottom: 0.3rem;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: #110c08;
+      color: #fffbeb;
+      padding: 0.55rem 0.75rem;
+      font: 16px/1.45 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .field textarea { resize: vertical; }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: #fbbf24;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      padding-top: 0.5rem;
+    }
+
+    .btn-ghost,
+    .btn-main {
+      min-height: 44px;
+      border-radius: 9999px;
+      padding: 0 1.2rem;
+      font: 600 0.95rem 'Cormorant Garamond', Georgia, serif;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      background: none;
+      border: 0;
+      color: rgba(253, 230, 138, 0.8);
+    }
+
+    .btn-main {
+      background: rgba(180, 83, 9, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fffbeb;
+    }
+
+    .btn-main:hover { background: #d97706; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(30, 20, 12, 0.96);
+      border: 1px solid rgba(200, 157, 84, 0.55);
+      color: #f5e6cc;
+      padding: 0.6rem 1.25rem;
+      border-radius: 9999px;
+      font-size: 0.98rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .candle-glow { animation: none; }
+      .embers-layer { display: none; }
+      .ink-item,
+      .ink-item.revealed {
+        transform: none;
+        filter: none;
+        transition: opacity 0.3s ease;
+      }
+    }
+
+    /* ================= v2: REAL 3D (CSS) ================= */
+    .stage-wrapper {
+      perspective: 1500px;
+      perspective-origin: 50% 42%;
+    }
+
+    .three-d .scroll-stage {
+      transform-style: preserve-3d;
+      will-change: transform;
+      touch-action: pan-y;
+    }
+
+    .three-d .roller-assembly {
+      transform-style: preserve-3d;
+      display: block;
+    }
+
+    .three-d .roller-assembly::after {
+      transform: translateX(-50%) translateZ(1px);
+    }
+
+    /* Each barrel and knob is a ring of thin faces ("slats") */
+    .seg {
+      position: absolute;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    .slat {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .slat i,
+    .slat b {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+
+    .slat i { background: #1c0f04; }   /* shadow side */
+    .slat b { background: #fff1d2; }   /* candle highlight */
+
+    .bronze {
+      background: linear-gradient(90deg, #4e3218, #a67c46 22%, #e3c185 48%, #9e713b 74%, #3a2410);
+    }
+
+    .disc {
+      position: absolute;
+      border-radius: 50%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: radial-gradient(circle at 42% 36%, #f3d9a2 0%, #b88b4f 38%, #6a4520 70%, #2e1b0b 100%);
+      box-shadow: inset 0 0 0 1px rgba(44, 26, 10, 0.7);
+    }
+
+    .mode-badge {
+      position: fixed;
+      left: 10px;
+      bottom: 10px;
+      z-index: 40;
+      font: 600 13px/1 'Cormorant Garamond', Georgia, serif;
+      color: rgba(234, 215, 183, 0.8);
+      background: rgba(20, 14, 9, 0.75);
+      border: 1px solid rgba(200, 157, 84, 0.3);
+      border-radius: 999px;
+      padding: 6px 10px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="candle-glow" aria-hidden="true"></div>
+  <div class="embers-layer" id="embersLayer" aria-hidden="true"></div>
+
+  <!-- Shared SVG definitions -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <defs>
+      <linearGradient id="finialGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#4e3218" />
+        <stop offset="18%" stop-color="#a67c46" />
+        <stop offset="38%" stop-color="#e3c185" />
+        <stop offset="55%" stop-color="#9e713b" />
+        <stop offset="82%" stop-color="#5a391b" />
+        <stop offset="100%" stop-color="#2e1b0b" />
+      </linearGradient>
+
+      <symbol id="finial-svg" viewBox="0 0 72 76">
+        <path d="M4,38 C4,34 10,31 18,30 L18,46 C10,45 4,42 4,38 Z" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1" />
+        <rect x="17" y="27" width="6" height="22" rx="2.5" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1" />
+        <path d="M23,28 L35,24 L35,52 L23,48 Z" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1" />
+        <rect x="35" y="13" width="11" height="50" rx="5" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1.2" />
+        <path d="M40.5,16 L40.5,60" stroke="#3b230f" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
+        <path d="M46,6 C54,6 64,12 68,14 L68,62 C64,64 54,70 46,70 Z" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1.2" />
+        <path d="M52,14 C58,18 58,58 52,62" fill="none" stroke="#f0d39a" stroke-width="1.2" opacity="0.55" />
+      </symbol>
+
+      <symbol id="crest-svg" viewBox="0 0 240 68">
+        <g fill="none" stroke="#5b3d1e" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M120,8 L120,60" stroke-width="1.8" />
+          <path d="M120,10 C114,18 111,28 120,38 C129,28 126,18 120,10 Z" fill="#6b4824" fill-opacity="0.34" stroke-width="1.6" />
+          <circle cx="120" cy="24" r="3.5" fill="#5b3d1e" />
+          <path d="M108,24 C112,16 128,16 132,24" stroke-width="1.5" />
+          <path d="M104,34 C112,28 128,28 136,34" stroke-width="1.5" />
+          <path d="M118,54 C104,54 96,42 102,32 C106,26 113,29 112,35 C111,40 105,40 105,36" stroke-width="1.7" />
+          <path d="M114,56 C94,58 80,48 76,36 C73,26 84,22 90,30 C94,36 89,44 82,42" stroke-width="1.6" />
+          <path d="M98,54 C78,56 62,56 44,50 C54,48 64,44 72,38" stroke-width="1.4" />
+          <path d="M62,53 C46,56 30,55 18,52 C28,48 40,46 52,48" stroke-width="1.3" />
+          <path d="M92,26 C86,18 76,20 74,28" stroke-width="1.3" />
+          <path d="M106,20 C100,12 92,14 90,22" stroke-width="1.2" />
+          <g transform="translate(240, 0) scale(-1, 1)">
+            <path d="M118,54 C104,54 96,42 102,32 C106,26 113,29 112,35 C111,40 105,40 105,36" stroke-width="1.7" />
+            <path d="M114,56 C94,58 80,48 76,36 C73,26 84,22 90,30 C94,36 89,44 82,42" stroke-width="1.6" />
+            <path d="M98,54 C78,56 62,56 44,50 C54,48 64,44 72,38" stroke-width="1.4" />
+            <path d="M62,53 C46,56 30,55 18,52 C28,48 40,46 52,48" stroke-width="1.3" />
+            <path d="M92,26 C86,18 76,20 74,28" stroke-width="1.3" />
+            <path d="M106,20 C100,12 92,14 90,22" stroke-width="1.2" />
+          </g>
+        </g>
+      </symbol>
+
+      <symbol id="side-filigree-svg" viewBox="0 0 54 520" preserveAspectRatio="none">
+        <g fill="none" stroke="#6c4b27" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14,12 C34,12 42,30 34,48 C28,60 14,58 14,46 C14,36 24,34 26,42" />
+          <path d="M14,12 C8,34 12,62 24,82 C16,96 14,116 20,136" />
+          <path d="M34,48 C30,68 20,82 14,98" stroke-width="1.3" />
+          <path d="M18,142 C34,146 38,166 28,178 C20,188 10,180 14,170 C18,162 26,166 24,172" />
+          <path d="M14,178 C28,194 36,214 26,232 C18,244 8,236 14,224 C18,216 26,220 22,226" />
+          <path d="M12,248 C28,242 40,250 40,260 C40,270 28,278 12,272" stroke-width="1.9" />
+          <circle cx="24" cy="260" r="5" fill="#6c4b27" fill-opacity="0.22" />
+          <g transform="translate(0, 520) scale(1, -1)">
+            <path d="M14,12 C34,12 42,30 34,48 C28,60 14,58 14,46 C14,36 24,34 26,42" />
+            <path d="M14,12 C8,34 12,62 24,82 C16,96 14,116 20,136" />
+            <path d="M34,48 C30,68 20,82 14,98" stroke-width="1.3" />
+            <path d="M18,142 C34,146 38,166 28,178 C20,188 10,180 14,170 C18,162 26,166 24,172" />
+            <path d="M14,178 C28,194 36,214 26,232 C18,244 8,236 14,224 C18,216 26,220 22,226" />
+          </g>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="stage-wrapper" id="stageWrapper">
+    <main class="scroll-stage" id="scrollStage">
+      <!-- TOP ROLLER -->
+      <div class="roller-assembly roller-top" aria-hidden="true">
+        <div class="finial finial-left">
+          <svg viewBox="0 0 72 76"><use href="#finial-svg" /></svg>
+          <div class="finial-spin-overlay"></div>
+        </div>
+        <div class="roller-cylinder">
+          <div class="roller-track">
+            <div class="roller-tile"><div class="roller-band left"></div><svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg><div class="roller-band right"></div></div>
+            <div class="roller-tile"><div class="roller-band left"></div><svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg><div class="roller-band right"></div></div>
+            <div class="roller-tile"><div class="roller-band left"></div><svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg><div class="roller-band right"></div></div>
+          </div>
+          <div class="roller-shading"></div>
+        </div>
+        <div class="finial finial-right">
+          <svg viewBox="0 0 72 76"><use href="#finial-svg" /></svg>
+          <div class="finial-spin-overlay"></div>
+        </div>
+      </div>
+
+      <!-- PARCHMENT -->
+      <div class="paper" id="paper">
+        <div class="paper-shadow" id="paperShadow" aria-hidden="true"></div>
+        <div class="parchment-sheet" id="parchmentSheet">
+          <div class="parchment-grain" aria-hidden="true"></div>
+          <svg class="side-filigree left" aria-hidden="true"><use href="#side-filigree-svg" /></svg>
+          <svg class="side-filigree right" aria-hidden="true"><use href="#side-filigree-svg" /></svg>
+
+          <article class="scroll-content" id="scrollContent">
+            <h1 class="scroll-title ink-item" id="displayTitle">Royal Proclamation</h1>
+
+            <svg class="scroll-divider ink-item" viewBox="0 0 180 20" aria-hidden="true">
+              <g fill="none" stroke="#5c3d22" stroke-width="1.3" stroke-linecap="round">
+                <path d="M8,10 L72,10" />
+                <path d="M108,10 L172,10" />
+                <path d="M90,3 L97,10 L90,17 L83,10 Z" fill="#5c3d22" fill-opacity="0.25" />
+                <circle cx="76" cy="10" r="1.8" fill="#5c3d22" />
+                <circle cx="104" cy="10" r="1.8" fill="#5c3d22" />
+              </g>
+            </svg>
+
+            <div class="scroll-body" id="displayBody"></div>
+
+            <div class="scroll-signature-wrap ink-item" id="displaySignatureWrap">
+              <div class="scroll-signature" id="displaySignature">The Keeper of Chronicles</div>
+              <svg class="wax-seal" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxGrad" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#c9362b" />
+                    <stop offset="55%" stop-color="#8e1b16" />
+                    <stop offset="100%" stop-color="#4e0c0a" />
+                  </radialGradient>
+                </defs>
+                <path d="M32,4 C39,4 43,7 49,9 C55,11 58,18 59,25 C60,32 58,39 55,46 C52,53 45,57 38,59 C31,61 23,59 17,55 C11,51 6,45 5,37 C4,29 7,21 11,15 C15,9 24,4 32,4 Z" fill="url(#waxGrad)" />
+                <circle cx="32" cy="32" r="20" fill="none" stroke="#d8685c" stroke-width="1.4" opacity="0.5" />
+                <path d="M32,20 L35,28 L43,28 L37,33 L39,41 L32,36 L25,41 L27,33 L21,28 L29,28 Z" fill="#5e0f0c" stroke="#d66c60" stroke-width="0.9" opacity="0.85" />
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROLLER -->
+      <div class="roller-assembly roller-bottom" aria-hidden="true">
+        <div class="finial finial-left">
+          <svg viewBox="0 0 72 76"><use href="#finial-svg" /></svg>
+          <div class="finial-spin-overlay"></div>
+        </div>
+        <div class="roller-cylinder">
+          <div class="roller-track">
+            <div class="roller-tile"><div class="roller-band left"></div><svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg><div class="roller-band right"></div></div>
+            <div class="roller-tile"><div class="roller-band left"></div><svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg><div class="roller-band right"></div></div>
+            <div class="roller-tile"><div class="roller-band left"></div><svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg><div class="roller-band right"></div></div>
+          </div>
+          <div class="roller-shading"></div>
+        </div>
+        <div class="finial finial-right">
+          <svg viewBox="0 0 72 76"><use href="#finial-svg" /></svg>
+          <div class="finial-spin-overlay"></div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="control-bar" aria-label="Scroll controls">
+      <button type="button" id="toggleRollBtn" class="scroll-btn">
+        <span id="toggleRollIcon" aria-hidden="true">▼</span>
+        <span id="toggleRollLabel">Unroll Scroll</span>
+      </button>
+
+      <button type="button" id="editBtn" class="scroll-btn">
+        <span aria-hidden="true">✎</span>
+        <span>Edit Message</span>
+      </button>
+
+      <a id="whatsappBtn" class="scroll-btn whatsapp-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.97.57 3.81 1.56 5.36L2 22l4.78-1.54A9.93 9.93 0 0 0 12.03 22C17.55 22 22.04 17.51 22.04 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.43 1.34-1.98 1.41-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.73.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.18 1.42z"/>
+        </svg>
+        <span>Share on WhatsApp</span>
+      </a>
+
+      <button type="button" id="copyLinkBtn" class="scroll-btn">
+        <span aria-hidden="true">🔗</span>
+        <span>Copy Link</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- EDIT MESSAGE MODAL -->
+  <div id="editModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="editModalTitle">Inscribe Scroll</h2>
+        <button type="button" id="closeModalBtn" class="modal-x" aria-label="Close">&times;</button>
+      </div>
+      <form id="editForm">
+        <div class="field">
+          <label for="inputTitle">Heading</label>
+          <input id="inputTitle" type="text" required />
+        </div>
+        <div class="field">
+          <label for="inputBody">Message (separate paragraphs with a blank line)</label>
+          <textarea id="inputBody" rows="5" required></textarea>
+        </div>
+        <div class="field">
+          <label for="inputSignature">Signature</label>
+          <input id="inputSignature" type="text" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-main">Inscribe &amp; Replay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ===================================================================
+       SCROLL CORE
+       One timeline value (t, 0 = rolled, 1 = open) drives everything:
+       paper reveal, roller movement and roller spin. Because the spin is
+       computed from the same distance the rollers travel, they roll
+       without slipping, and reversing mid-way is always smooth.
+       Other versions hook in through window.ScrollCore.
+       =================================================================== */
+    (function () {
+      var DURATION = 2400;      // ms for a full open or close
+      var REVEAL_STEP = 380;    // ms between each line of ink appearing
+      var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function $(id) { return document.getElementById(id); }
+
+      var wrapper = $('stageWrapper');
+      var stage = $('scrollStage');
+      var sheet = $('parchmentSheet');
+      var paperShadow = $('paperShadow');
+      var rollerTop = stage.querySelector('.roller-top');
+      var rollerBottom = stage.querySelector('.roller-bottom');
+      var tracksTop = rollerTop.querySelectorAll('.roller-track');
+      var tracksBottom = rollerBottom.querySelectorAll('.roller-track');
+      var finialsTop = rollerTop.querySelectorAll('.finial-spin-overlay');
+      var finialsBottom = rollerBottom.querySelectorAll('.finial-spin-overlay');
+
+      var displayTitle = $('displayTitle');
+      var displayBody = $('displayBody');
+      var displaySignature = $('displaySignature');
+      var displaySignatureWrap = $('displaySignatureWrap');
+      var embersLayer = $('embersLayer');
+
+      var toggleRollBtn = $('toggleRollBtn');
+      var toggleRollLabel = $('toggleRollLabel');
+      var toggleRollIcon = $('toggleRollIcon');
+      var editBtn = $('editBtn');
+      var editModal = $('editModal');
+      var editForm = $('editForm');
+      var inputTitle = $('inputTitle');
+      var inputBody = $('inputBody');
+      var inputSignature = $('inputSignature');
+      var whatsappBtn = $('whatsappBtn');
+      var copyLinkBtn = $('copyLinkBtn');
+      var toast = $('toast');
+
+      var scrollData = {
+        title: 'Royal Proclamation',
+        body: [
+          'Hear ye, traveler of distant lands, for this ancient parchment unfurls from its seal to greet you with timeless tidings.',
+          'May wisdom guide your quill, may courage light your path through shadowed nights, and may every chapter you inscribe endure across the ages.',
+          'Keep this scroll as a token of honor and wonder.'
+        ].join('\n\n'),
+        signature: 'The Keeper of Chronicles'
+      };
+
+      var Core = window.ScrollCore = {
+        t: 0,          // timeline 0..1
+        p: 0,          // eased open fraction 0..1
+        target: 0,
+        s: 0,          // distance each roller has travelled (px)
+        travel: 0,     // max travel per roller (px)
+        H: 0,          // parchment height (px)
+        D: 0,          // roller barrel diameter (px)
+        isOpen: false,
+        data: scrollData,
+        stage: stage,
+        sheet: sheet,
+        reduceMotion: reduceMQ,
+        _l: {},
+        on: function (name, fn) { (this._l[name] = this._l[name] || []).push(fn); },
+        emit: function (name) {
+          var list = this._l[name] || [];
+          for (var i = 0; i < list.length; i++) list[i](this);
+        }
+      };
+
+      /* ---------- timers ---------- */
+      var timers = [];
+      function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+      function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+      var toastTimer = 0;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+      }
+
+      /* ---------- embers ---------- */
+      function createEmbers() {
+        for (var i = 0; i < 20; i++) {
+          var ember = document.createElement('span');
+          ember.className = 'ember';
+          var size = (2 + Math.random() * 3.2).toFixed(1);
+          ember.style.width = size + 'px';
+          ember.style.height = size + 'px';
+          ember.style.left = (Math.random() * 100).toFixed(1) + '%';
+          ember.style.setProperty('--drift', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
+          ember.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + 's';
+          ember.style.animationDelay = (Math.random() * 8).toFixed(1) + 's';
+          embersLayer.appendChild(ember);
+        }
+      }
+
+      /* ---------- share URL (?t=&m=&s=) ---------- */
+      function loadFromQueryParams() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var t = params.get('t'), m = params.get('m'), s = params.get('s');
+          if (t !== null && t.trim()) scrollData.title = t.trim();
+          if (m !== null && m.trim()) scrollData.body = m.trim();
+          if (s !== null) scrollData.signature = s.trim();
+        } catch (err) { /* ignore malformed query strings */ }
+      }
+
+      function buildShareUrl() {
+        var baseUrl = window.location.origin && window.location.origin !== 'null'
+          ? window.location.origin + window.location.pathname
+          : window.location.href.split('?')[0];
+        var params = new URLSearchParams();
+        params.set('t', scrollData.title);
+        params.set('m', scrollData.body);
+        params.set('s', scrollData.signature);
+        return baseUrl + '?' + params.toString();
+      }
+
+      /* ---------- text ---------- */
+      function renderScrollText() {
+        displayTitle.textContent = scrollData.title;
+        displayBody.innerHTML = '';
+        scrollData.body.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean)
+          .forEach(function (text) {
+            var p = document.createElement('p');
+            p.className = 'ink-item';
+            p.textContent = text;
+            displayBody.appendChild(p);
+          });
+        displaySignature.textContent = scrollData.signature;
+        displaySignatureWrap.style.display = scrollData.signature.trim() ? 'flex' : 'none';
+        hideText();
+        measure();
+        render();
+        Core.emit('content');
+      }
+
+      function inkItems() {
+        return Array.prototype.filter.call(sheet.querySelectorAll('.ink-item'), function (el) {
+          return el.offsetParent !== null || el === displayTitle;
+        });
+      }
+
+      function revealText() {
+        var step = reduceMQ.matches ? 0 : REVEAL_STEP;
+        inkItems().forEach(function (el, i) {
+          later(function () { el.classList.add('revealed'); }, i * step);
+        });
+      }
+
+      function hideText() {
+        var items = sheet.querySelectorAll('.ink-item');
+        for (var i = 0; i < items.length; i++) items[i].classList.remove('revealed');
+      }
+
+      function anyRevealed() { return !!sheet.querySelector('.ink-item.revealed'); }
+
+      /* ---------- geometry ---------- */
+      function measure() {
+        Core.H = sheet.offsetHeight;
+        var cyl = rollerTop.querySelector('.roller-cylinder');
+        Core.D = cyl ? cyl.offsetHeight : rollerTop.offsetHeight * 0.82;
+        // Closed: the two barrels touch, centred on the middle of the paper.
+        Core.travel = Math.max(0, (Core.H - Core.D) / 2);
+      }
+
+      function ease(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function render() {
+        var p = Core.p = ease(Core.t);
+        var g = (1 - p) * Core.travel;      // how far each roller still sits from its open spot
+        var s = Core.s = p * Core.travel;   // distance rolled = distance of paper unwound
+        var clip = 'inset(' + g.toFixed(2) + 'px 0 ' + g.toFixed(2) + 'px 0)';
+
+        rollerTop.style.transform = 'translate3d(0,' + g.toFixed(2) + 'px,0)';
+        rollerBottom.style.transform = 'translate3d(0,' + (-g).toFixed(2) + 'px,0)';
+        sheet.style.clipPath = clip;
+        sheet.style.webkitClipPath = clip;
+        paperShadow.style.transform = 'scaleY(' + (Core.H ? (Core.H - 2 * g) / Core.H : 0).toFixed(4) + ')';
+
+        var sh = Math.min(1, p * 4).toFixed(3);
+        rollerTop.style.setProperty('--sh', sh);
+        rollerBottom.style.setProperty('--sh', sh);
+
+        // Spin: barrel surface moves exactly as far as the paper (no slipping).
+        var T = Core.D || 1;
+        var m = s % T;
+        var i;
+        for (i = 0; i < tracksTop.length; i++) tracksTop[i].style.transform = 'translate3d(0,' + (-T - m).toFixed(2) + 'px,0)';
+        for (i = 0; i < tracksBottom.length; i++) tracksBottom[i].style.transform = 'translate3d(0,' + (-T + m).toFixed(2) + 'px,0)';
+        for (i = 0; i < finialsTop.length; i++) finialsTop[i].style.backgroundPosition = '0 ' + (-s).toFixed(1) + 'px';
+        for (i = 0; i < finialsBottom.length; i++) finialsBottom[i].style.backgroundPosition = '0 ' + s.toFixed(1) + 'px';
+
+        Core.emit('frame');
+      }
+
+      /* ---------- animation loop ---------- */
+      var raf = 0, last = 0, pendingClose = null;
+
+      function animateTo(target) {
+        Core.target = target;
+        if (reduceMQ.matches || Core.t === target) {
+          Core.t = target;
+          render();
+          arrive(target);
+          return;
+        }
+        if (!raf) {
+          last = performance.now();
+          raf = requestAnimationFrame(step);
+        }
+      }
+
+      function step(now) {
+        var dt = Math.min(80, now - last);
+        last = now;
+        var dir = Core.target > Core.t ? 1 : -1;
+        Core.t = Math.min(1, Math.max(0, Core.t + dir * dt / DURATION));
+        render();
+        if (Core.t === Core.target) {
+          raf = 0;
+          arrive(Core.target);
+          return;
+        }
+        raf = requestAnimationFrame(step);
+      }
+
+      function arrive(target) {
+        if (target === 1) {
+          revealText();
+          Core.emit('opened');
+        } else {
+          var cb = pendingClose;
+          pendingClose = null;
+          Core.emit('closed');
+          if (cb) cb();
+        }
+      }
+
+      function openScroll() {
+        clearTimers();
+        pendingClose = null;
+        Core.isOpen = true;
+        updateToggleButton();
+        hideText();
+        Core.emit('opening');
+        animateTo(1);
+      }
+
+      function closeScroll(callback) {
+        clearTimers();
+        pendingClose = callback || null;
+        Core.isOpen = false;
+        updateToggleButton();
+        var hadText = anyRevealed();
+        hideText();
+        Core.emit('closing');
+        // Let the ink fade before rolling, but only when it was fully open.
+        if (hadText && Core.t === 1 && !reduceMQ.matches) later(function () { animateTo(0); }, 300);
+        else animateTo(0);
+      }
+
+      Core.open = openScroll;
+      Core.close = closeScroll;
+
+      function updateToggleButton() {
+        toggleRollLabel.textContent = Core.isOpen ? 'Roll Up' : 'Unroll Scroll';
+        toggleRollIcon.textContent = Core.isOpen ? '▲' : '▼';
+      }
+
+      toggleRollBtn.addEventListener('click', function () {
+        if (Core.isOpen) closeScroll();
+        else openScroll();
+      });
+
+      /* ---------- keep sizes in sync ---------- */
+      function resync() { measure(); render(); }
+      if ('ResizeObserver' in window) {
+        var sizeWatcher = new ResizeObserver(resync);
+        sizeWatcher.observe(sheet);
+        sizeWatcher.observe(stage);
+      }
+      window.addEventListener('resize', resync);
+
+      /* ---------- edit modal ---------- */
+      function openEditModal() {
+        inputTitle.value = scrollData.title;
+        inputBody.value = scrollData.body;
+        inputSignature.value = scrollData.signature;
+        editModal.classList.add('open');
+        setTimeout(function () { inputTitle.focus(); }, 30);
+      }
+
+      function closeEditModal() {
+        editModal.classList.remove('open');
+        editBtn.focus();
+      }
+
+      editBtn.addEventListener('click', openEditModal);
+      $('closeModalBtn').addEventListener('click', closeEditModal);
+      $('cancelModalBtn').addEventListener('click', closeEditModal);
+      editModal.addEventListener('click', function (e) { if (e.target === editModal) closeEditModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && editModal.classList.contains('open')) closeEditModal();
+      });
+
+      editForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        scrollData.title = inputTitle.value.trim() || 'Untitled Scroll';
+        scrollData.body = inputBody.value.trim();
+        scrollData.signature = inputSignature.value.trim();
+        closeEditModal();
+
+        if (Core.t > 0) {
+          closeScroll(function () {
+            renderScrollText();
+            later(openScroll, 250);
+          });
+        } else {
+          renderScrollText();
+          later(openScroll, 150);
+        }
+      });
+
+      /* ---------- sharing ---------- */
+      function refreshWhatsAppLink() {
+        var inviteText = '📜 *' + scrollData.title + '*\nA royal parchment scroll awaits you—tap to unfurl:\n' + buildShareUrl();
+        whatsappBtn.href = 'https://wa.me/?text=' + encodeURIComponent(inviteText);
+      }
+      // A real link (not window.open) so it works inside in-app browsers too.
+      ['pointerdown', 'focus', 'click'].forEach(function (ev) {
+        whatsappBtn.addEventListener(ev, refreshWhatsAppLink);
+      });
+
+      copyLinkBtn.addEventListener('click', function () {
+        var url = buildShareUrl();
+        function fallback() {
+          try {
+            var temp = document.createElement('textarea');
+            temp.value = url;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(ok ? 'Scroll link copied to clipboard!' : 'Unable to copy link automatically.');
+          } catch (err) {
+            showToast('Unable to copy link automatically.');
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            showToast('Scroll link copied to clipboard!');
+          }, fallback);
+        } else {
+          fallback();
+        }
+      });
+
+      /* ---------- start ---------- */
+      loadFromQueryParams();
+      renderScrollText();
+      if (!reduceMQ.matches) createEmbers();
+
+      // Measure only after the calligraphy fonts have loaded, otherwise the
+      // paper height changes after the fact and text gets clipped.
+      var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 3000); })]).then(function () {
+        return Core.beforeStart; // an add-on (e.g. the WebGL version) can hold the start until it is ready
+      }).then(function () {
+        measure();
+        render();
+        wrapper.classList.add('ready');
+        Core.ready = true;
+        Core.emit('ready');
+        later(openScroll, 600);
+      });
+    })();
+  </script>
+  <script>
+    /* ===================================================================
+       v2: CSS 3D
+       Replaces the flat rollers with real 3D cylinders (rings of faces),
+       turned bronze knobs, and lighting that follows the spin. The whole
+       scroll tilts with the phone (gyroscope), the mouse, or a sideways
+       drag; with no input it sways gently.
+       =================================================================== */
+    (function () {
+      var Core = window.ScrollCore;
+      if (!Core) return;
+
+      var badge = document.createElement('div');
+      badge.className = 'mode-badge';
+      document.body.appendChild(badge);
+
+      var supports3D = window.CSS && CSS.supports &&
+        (CSS.supports('transform-style', 'preserve-3d') || CSS.supports('-webkit-transform-style', 'preserve-3d'));
+      if (!supports3D) {
+        badge.textContent = 'v2 · 2D fallback (no 3D support)';
+        return;
+      }
+      document.body.classList.add('three-d');
+
+      var stage = Core.stage;
+      var rollers = [stage.querySelector('.roller-top'), stage.querySelector('.roller-bottom')];
+      var N = 36;          // faces around each barrel
+      var KN = 10;         // faces around each knob piece
+      var BASE = 7;        // resting tilt (deg): looking slightly down at the scroll
+      var DEG = Math.PI / 180;
+
+      // Knob profile, from the barrel outwards: [start, end] as a share of the
+      // knob width, and radius as a share of half the roller height.
+      var KNOB = [[0, 0.30, 0.86], [0.30, 0.47, 0.66], [0.47, 0.64, 0.42], [0.64, 0.74, 0.30], [0.74, 0.96, 0.22]];
+
+      var crestURI = 'data:image/svg+xml,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -18 240 104">' +
+        document.getElementById('crest-svg').innerHTML + '</svg>');
+
+      var styleEl = document.createElement('style');
+      document.head.appendChild(styleEl);
+
+      var built = [];      // per roller: { spin: seg element, faces, r }
+      var builtKey = '';
+
+      function lightFace(f, angle) {
+        // Light from above and in front: normal·light for a face turned by `angle`.
+        var d = 0.55 * Math.sin(angle) + 0.83 * Math.cos(angle);
+        var lam = d > 0 ? d : 0;
+        var dark = Math.round(80 * Math.pow(1 - lam, 1.6)) / 100;
+        var spec = Math.round(60 * Math.pow(lam, 36)) / 100;
+        if (dark !== f.ld) { f.i.style.opacity = dark; f.ld = dark; }
+        if (spec !== f.ls) { f.b.style.opacity = spec; f.ls = spec; }
+      }
+
+      function makeSeg(parent, x0, len, axisY, axisZ, rr, n, cls) {
+        var el = document.createElement('div');
+        el.className = 'seg';
+        el.style.left = x0.toFixed(2) + 'px';
+        el.style.top = axisY.toFixed(2) + 'px';
+        el.style.width = len.toFixed(2) + 'px';
+        el.style.transform = 'translateZ(' + axisZ.toFixed(2) + 'px)';
+        var sh = 2 * rr * Math.tan(Math.PI / n);
+        var faces = [];
+        for (var i = 0; i < n; i++) {
+          var a = i * 360 / n;
+          var s = document.createElement('div');
+          s.className = 'slat ' + cls;
+          s.style.top = (-sh / 2 - 0.5).toFixed(2) + 'px';
+          s.style.height = (sh + 1).toFixed(2) + 'px';
+          s.style.transform = 'rotateX(' + a + 'deg) translateZ(' + rr.toFixed(2) + 'px)';
+          s.style.setProperty('--o', (i * sh).toFixed(2) + 'px');
+          var di = document.createElement('i');
+          var db = document.createElement('b');
+          s.appendChild(di);
+          s.appendChild(db);
+          el.appendChild(s);
+          faces.push({ a: a * DEG, i: di, b: db, ld: -1, ls: -1 });
+        }
+        parent.appendChild(el);
+        return { el: el, faces: faces, sh: sh };
+      }
+
+      function makeDisc(parent, x, axisY, axisZ, rr, facing) {
+        var d = document.createElement('div');
+        d.className = 'disc';
+        d.style.width = d.style.height = (2 * rr).toFixed(2) + 'px';
+        d.style.left = (x - rr).toFixed(2) + 'px';
+        d.style.top = (axisY - rr).toFixed(2) + 'px';
+        d.style.transform = 'translateZ(' + axisZ.toFixed(2) + 'px) rotateY(' + (facing > 0 ? 90 : -90) + 'deg)';
+        parent.appendChild(d);
+      }
+
+      function build() {
+        var RW = rollers[0].offsetWidth;
+        var RH = rollers[0].offsetHeight;
+        var key = RW + 'x' + RH;
+        if (!RW || key === builtKey) return;
+        builtKey = key;
+
+        var FW = Math.max(42, Math.min(78, RW * 0.11));
+        var r = RH * 0.41;               // barrel radius (82% of roller height)
+        var L = RW - 2 * FW;             // barrel length
+        var axisY = RH / 2;
+        var h = 2 * r * Math.tan(Math.PI / N);
+        var C = N * h;                   // distance round the barrel
+        var crestH = C / 2;              // two crests round the barrel
+        var crestW = Math.min(crestH * 240 / 104, L * 0.55);
+        var beadP = C / Math.max(1, Math.round(C / 13));
+        var grooveP = C / Math.max(1, Math.round(C / 11));
+        var xl = L * 0.065, xr = L - L * 0.065 - 15;
+
+        function bead(x) {
+          return 'radial-gradient(circle at 50% 50%, #f5dfb2 0%, #c89d5c 45%, #5b391a 78%, transparent 82%) ' +
+            x.toFixed(1) + 'px var(--o) / 15px ' + beadP.toFixed(3) + 'px repeat-y';
+        }
+        function strip(x) {
+          return 'linear-gradient(rgba(74,46,20,.45), rgba(74,46,20,.45)) ' + x.toFixed(1) + 'px 0 / 15px 100% no-repeat';
+        }
+
+        styleEl.textContent = '.main-slat{background:' + [
+          'url("' + crestURI + '") ' + ((L - crestW) / 2).toFixed(1) + 'px var(--o) / ' + crestW.toFixed(1) + 'px ' + crestH.toFixed(3) + 'px repeat-y',
+          bead(xl), bead(xr), strip(xl), strip(xr),
+          'linear-gradient(rgba(92,58,26,.12) 2px, transparent 2px) 0 var(--o) / 100% ' + grooveP.toFixed(3) + 'px repeat-y',
+          'linear-gradient(90deg, #9e723d 0%, #dfc08d 12%, #f5e4c3 50%, #dfc08d 88%, #9e723d 100%)'
+        ].join(',') + '}';
+
+        built = rollers.map(function (ro) {
+          ro.innerHTML = '';
+          var main = makeSeg(ro, FW, L, axisY, r, r, N, 'main-slat');
+
+          KNOB.forEach(function (k) {
+            var rr = k[2] * RH / 2;
+            var len = (k[1] - k[0]) * FW;
+            [-1, 1].forEach(function (side) {
+              var x0 = side < 0 ? FW - k[1] * FW : RW - FW + k[0] * FW;
+              var seg = makeSeg(ro, x0, len, axisY, r, rr, KN, 'bronze');
+              seg.faces.forEach(function (f) { lightFace(f, f.a + BASE * DEG); });
+              makeDisc(ro, side < 0 ? x0 : x0 + len, axisY, r, rr, side);
+            });
+          });
+
+          return { spin: main.el, faces: main.faces, r: r };
+        });
+        update(true);
+      }
+
+      /* ---------- tilt input ---------- */
+      var tilt = { p: BASE, y: 0, tp: BASE, ty: 0, mode: '' };
+      var LABELS = { sway: 'idle sway', gyro: 'phone motion', mouse: 'mouse', drag: 'drag sideways' };
+      var lastInput = 0;
+      var reduce = Core.reduceMotion.matches;
+
+      function setMode(m) {
+        if (tilt.mode === m) return;
+        tilt.mode = m;
+        badge.textContent = 'v2 · CSS 3D · tilt: ' + LABELS[m];
+      }
+
+      function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+      // Phone motion (Android works directly; iPhone asks once, on the first tap)
+      var beta0 = null;
+      function onOrient(e) {
+        if (e.beta == null) return;
+        if (beta0 === null) beta0 = e.beta;
+        beta0 += (e.beta - beta0) * 0.015;     // slowly re-centre on how the phone is held
+        tilt.tp = BASE + clamp((e.beta - beta0) * 0.8, -15, 15);
+        tilt.ty = clamp((e.gamma || 0) * 0.6, -18, 18);
+        lastInput = performance.now();
+        setMode('gyro');
+      }
+      window.addEventListener('deviceorientation', onOrient);
+      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        var askMotion = function () {
+          document.removeEventListener('click', askMotion, true);
+          DeviceOrientationEvent.requestPermission().catch(function () {});
+        };
+        document.addEventListener('click', askMotion, true);
+      }
+
+      // Mouse
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        window.addEventListener('mousemove', function (e) {
+          if (tilt.mode === 'gyro') return;
+          tilt.tp = BASE - (e.clientY / window.innerHeight - 0.5) * 12;
+          tilt.ty = (e.clientX / window.innerWidth - 0.5) * 22;
+          lastInput = performance.now();
+          setMode('mouse');
+        });
+      }
+
+      // Touch: drag sideways on the scroll to turn it
+      var drag = null;
+      stage.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' || tilt.mode === 'gyro') return;
+        drag = { x: e.clientX, y0: tilt.ty };
+      });
+      stage.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        tilt.ty = clamp(drag.y0 + (e.clientX - drag.x) * 0.15, -24, 24);
+        tilt.tp = BASE;
+        lastInput = performance.now();
+        setMode('drag');
+      });
+      ['pointerup', 'pointercancel'].forEach(function (ev) {
+        stage.addEventListener(ev, function () { drag = null; });
+      });
+
+      /* ---------- per-frame update ---------- */
+      function update(force) {
+        if (!built.length) return;
+        var theta = Core.s / built[0].r;     // radians turned = distance / radius
+        var dirs = [1, -1];                  // top turns one way, bottom the other
+        for (var k = 0; k < built.length; k++) {
+          var b = built[k];
+          var turn = dirs[k] * theta;
+          b.spin.style.transform = 'translateZ(' + b.r.toFixed(2) + 'px) rotateX(' + (turn / DEG).toFixed(2) + 'deg)';
+          for (var j = 0; j < b.faces.length; j++) lightFace(b.faces[j], b.faces[j].a + turn + tilt.p * DEG);
+        }
+        if (force) stage.style.transform = 'rotateX(' + tilt.p.toFixed(2) + 'deg) rotateY(' + tilt.y.toFixed(2) + 'deg)';
+      }
+
+      function loop(now) {
+        if (tilt.mode !== 'sway' && now - lastInput > 2500 && !drag) setMode('sway');
+        if (tilt.mode === 'sway') {
+          var t = now / 1000;
+          tilt.tp = BASE + Math.sin(t * 0.55) * 2.5;
+          tilt.ty = Math.sin(t * 0.37) * 7;
+        }
+        tilt.p += (tilt.tp - tilt.p) * 0.07;
+        tilt.y += (tilt.ty - tilt.y) * 0.07;
+        stage.style.transform = 'rotateX(' + tilt.p.toFixed(2) + 'deg) rotateY(' + tilt.y.toFixed(2) + 'deg)';
+        update(false);
+        requestAnimationFrame(loop);
+      }
+
+      Core.on('frame', function () { update(false); });
+      window.addEventListener('resize', function () {
+        clearTimeout(build.t);
+        build.t = setTimeout(build, 150);
+      });
+
+      build();
+      if (reduce) {
+        badge.textContent = 'v2 · CSS 3D · tilt off (reduce motion)';
+        update(true);
+      } else {
+        setMode('sway');
+        requestAnimationFrame(loop);
+      }
+    })();
+  </script>
+</body>
+</html>

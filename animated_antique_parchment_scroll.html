@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antique Parchment Scroll</title>
+
+  <!-- Tailwind CSS for responsive modals & utility layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Antique & Calligraphy Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --parchment-light: #f6e7c8;
+      --parchment-mid: #e6cca0;
+      --parchment-dark: #b6894c;
+      --parchment-edge: #6f4821;
+      --ink-color: #362211;
+      --ink-muted: #5c3d22;
+      --gold-accent: #c89d54;
+      --open-duration: 2.2s;
+      --open-easing: cubic-bezier(0.25, 0.85, 0.35, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 46%, rgba(174, 118, 52, 0.24) 0%, rgba(46, 28, 13, 0.4) 38%, rgba(8, 6, 5, 0.98) 82%),
+        #070504;
+      color: #e8dcc8;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 0.75rem 2.25rem;
+      position: relative;
+    }
+
+    /* Warm flickering candlelight aura */
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 52% 54% at 50% 48%,
+        rgba(235, 168, 76, 0.16) 0%,
+        rgba(180, 108, 36, 0.06) 46%,
+        transparent 76%
+      );
+      animation: candleFlicker 5.2s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes candleFlicker {
+      0%   { opacity: 0.72; transform: scale(0.98); }
+      35%  { opacity: 1;    transform: scale(1.02); }
+      70%  { opacity: 0.84; transform: scale(0.99); }
+      100% { opacity: 0.96; transform: scale(1.01); }
+    }
+
+    /* Floating golden candlelit embers */
+    .embers-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .ember {
+      position: absolute;
+      bottom: -12px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fff3c4 0%, #f5b953 45%, rgba(217, 119, 32, 0) 75%);
+      box-shadow: 0 0 8px rgba(245, 185, 83, 0.75);
+      opacity: 0;
+      animation: floatEmber linear infinite;
+    }
+
+    @keyframes floatEmber {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.6);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      65% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-105vh) translateX(var(--drift, 28px)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* ================= MAIN CENTERED SCROLL STAGE ================= */
+    .stage-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scroll-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 30px 48px rgba(0, 0, 0, 0.88));
+    }
+
+    /* ================= ROLLERS (WIDER PROPORTIONS & SPINNING ANIMATION) ================= */
+    .roller-assembly {
+      position: relative;
+      width: min(94vw, 760px);
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      user-select: none;
+    }
+
+    @media (max-width: 600px) {
+      .roller-assembly {
+        height: 62px;
+      }
+    }
+
+    /* Carved Bronze Finial Handles with animated turning grooves */
+    .finial {
+      width: 11%;
+      min-width: 42px;
+      max-width: 78px;
+      height: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 24;
+      overflow: hidden;
+    }
+
+    .finial-right {
+      transform: scaleX(-1);
+    }
+
+    /* Moving specular sheen over finials to show spindle rotation */
+    .finial-spin-overlay {
+      position: absolute;
+      inset: 12% 8%;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0.55;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(255, 234, 184, 0.55) 0px,
+        rgba(255, 234, 184, 0.55) 3px,
+        rgba(46, 26, 10, 0.45) 3px,
+        rgba(46, 26, 10, 0.45) 9px
+      );
+      background-size: 100% 36px;
+      mix-blend-mode: overlay;
+    }
+
+    /* Cylindrical Rolled Parchment Barrel */
+    .roller-cylinder {
+      position: relative;
+      flex: 1;
+      height: 82%;
+      border-radius: 7px;
+      background-color: #d9b67e;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
+    }
+
+    /* 3D Cylindrical Shading & Specular Highlight Overlay (stays stationary on top of scrolling surface) */
+    .roller-shading {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(42, 24, 9, 0.85) 0%,
+          rgba(110, 72, 32, 0.42) 12%,
+          rgba(255, 246, 224, 0.25) 32%,
+          rgba(255, 250, 236, 0.48) 45%,
+          rgba(220, 182, 126, 0.12) 64%,
+          rgba(95, 60, 25, 0.52) 86%,
+          rgba(38, 21, 7, 0.88) 100%
+        );
+      box-shadow:
+        inset 18px 0 22px -6px rgba(56, 31, 10, 0.78),
+        inset -18px 0 22px -6px rgba(56, 31, 10, 0.78);
+    }
+
+    /* Inner Scrolling Surface Track (tall repeating texture that translates vertically to simulate cylinder spin) */
+    .roller-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 300%;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      /* Start at middle tile (-33.333%) so it can spin cleanly in either direction */
+      transform: translateY(-33.3333%);
+    }
+
+    .roller-tile {
+      position: relative;
+      width: 100%;
+      height: 33.3333%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(92, 58, 26, 0.08) 0px,
+          rgba(92, 58, 26, 0.08) 2px,
+          transparent 2px,
+          transparent 11px
+        ),
+        linear-gradient(
+          90deg,
+          #9e723d 0%,
+          #dfc08d 12%,
+          #f5e4c3 50%,
+          #dfc08d 88%,
+          #9e723d 100%
+        );
+      border-bottom: 1px solid rgba(90, 56, 24, 0.28);
+    }
+
+    /* Repeating Beaded Vertical Trim Bands on the scrolling track */
+    .roller-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 15px;
+      background:
+        radial-gradient(circle at 50% 50%, #f5dfb2 0%, #c89d5c 45%, #5b391a 78%, transparent 82%)
+        0 0 / 13px 13px repeat-y;
+      background-color: rgba(74, 46, 20, 0.45);
+      border-left: 1px solid rgba(68, 40, 16, 0.65);
+      border-right: 1px solid rgba(68, 40, 16, 0.65);
+      opacity: 0.92;
+    }
+
+    .roller-band.left {
+      left: 6.5%;
+    }
+
+    .roller-band.right {
+      right: 6.5%;
+    }
+
+    /* Central Baroque Floral Crest on each roller tile */
+    .roller-crest {
+      width: 48%;
+      max-width: 240px;
+      height: 86%;
+      opacity: 0.88;
+      filter: drop-shadow(0 1px 0 rgba(255, 245, 220, 0.45));
+      pointer-events: none;
+    }
+
+    .roller-bottom .roller-crest {
+      transform: scaleY(-1);
+    }
+
+    /* ================= SYNCHRONIZED ROLLER SPIN KEYFRAMES ================= */
+    /* Opening: Top roller spins UPWARD, Bottom roller spins DOWNWARD */
+    .scroll-stage.is-opening .roller-top .roller-track {
+      animation: spinUp var(--open-duration) var(--open-easing) forwards;
+    }
+
+    .scroll-stage.is-opening .roller-bottom .roller-track {
+      animation: spinDown var(--open-duration) var(--open-easing) forwards;
+    }
+
+    .scroll-stage.is-opening .roller-top .finial-spin-overlay {
+      animation: finialSpinUp var(--open-duration) var(--open-easing) forwards;
+    }
+
+    .scroll-stage.is-opening .roller-bottom .finial-spin-overlay {
+      animation: finialSpinDown var(--open-duration) var(--open-easing) forwards;
+    }
+
+    /* Closing: Top roller spins DOWNWARD, Bottom roller spins UPWARD */
+    .scroll-stage.is-closing .roller-top .roller-track {
+      animation: spinDown var(--open-duration) var(--open-easing) forwards;
+    }
+
+    .scroll-stage.is-closing .roller-bottom .roller-track {
+      animation: spinUp var(--open-duration) var(--open-easing) forwards;
+    }
+
+    .scroll-stage.is-closing .roller-top .finial-spin-overlay {
+      animation: finialSpinDown var(--open-duration) var(--open-easing) forwards;
+    }
+
+    .scroll-stage.is-closing .roller-bottom .finial-spin-overlay {
+      animation: finialSpinUp var(--open-duration) var(--open-easing) forwards;
+    }
+
+    @keyframes spinUp {
+      0%   { transform: translateY(-33.3333%); }
+      100% { transform: translateY(-66.6666%); }
+    }
+
+    @keyframes spinDown {
+      0%   { transform: translateY(-33.3333%); }
+      100% { transform: translateY(0%); }
+    }
+
+    @keyframes finialSpinUp {
+      0%   { background-position: 0 0; }
+      100% { background-position: 0 -144px; }
+    }
+
+    @keyframes finialSpinDown {
+      0%   { background-position: 0 0; }
+      100% { background-position: 0 144px; }
+    }
+
+    /* ================= MIDDLE-OUT UNFURLING PARCHMENT BODY ================= */
+    /* Viewport container expands from height: 0px -> full height while centered in flex column */
+    .parchment-viewport {
+      position: relative;
+      width: min(86vw, 680px);
+      height: 0px;
+      overflow: hidden;
+      z-index: 10;
+      margin-top: -6px;
+      margin-bottom: -6px;
+      transition: height var(--open-duration) var(--open-easing);
+      will-change: height;
+    }
+
+    /* Inner parchment sheet stays fixed-size & vertically centered so it reveals cleanly from the middle */
+    .parchment-sheet {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      min-height: 490px;
+      padding: 3.1rem 4.2rem 3.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #ecd7b0;
+      background-image:
+        radial-gradient(ellipse at 20% 26%, rgba(168, 120, 62, 0.24) 0%, transparent 52%),
+        radial-gradient(ellipse at 80% 70%, rgba(154, 106, 52, 0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 48%, rgba(255, 248, 232, 0.48) 0%, transparent 66%),
+        linear-gradient(
+          90deg,
+          #6b441d 0%,
+          #a97b43 4.2%,
+          #dfc08d 11%,
+          #f4e4c4 28%,
+          #f7e9cd 50%,
+          #f1dfb9 72%,
+          #d9b782 89%,
+          #a3753f 95.8%,
+          #663f1a 100%
+        );
+      box-shadow:
+        inset 0 24px 26px -10px rgba(48, 26, 8, 0.68),
+        inset 0 -24px 26px -10px rgba(48, 26, 8, 0.68);
+    }
+
+    @media (max-width: 600px) {
+      .parchment-sheet {
+        min-height: 430px;
+        padding: 2.35rem 2.25rem 2.45rem;
+      }
+    }
+
+    /* Authentic SVG Paper Grain Overlay */
+    .parchment-grain {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.28;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    /* Ornate Left & Right Filigree Borders */
+    .side-filigree {
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      width: 48px;
+      pointer-events: none;
+      opacity: 0.74;
+    }
+
+    .side-filigree.left {
+      left: 12px;
+    }
+
+    .side-filigree.right {
+      right: 12px;
+      transform: scaleX(-1);
+    }
+
+    @media (max-width: 600px) {
+      .side-filigree {
+        width: 28px;
+      }
+      .side-filigree.left { left: 5px; }
+      .side-filigree.right { right: 5px; }
+    }
+
+    /* ================= CALLIGRAPHY TEXT (HIDDEN UNTIL AFTER OPENING) ================= */
+    .scroll-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      text-align: center;
+      color: var(--ink-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .scroll-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(1.35rem, 3.6vw, 2.05rem);
+      line-height: 1.3;
+      color: #2f1b0c;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 0 rgba(255, 245, 224, 0.55);
+      margin: 0 0 0.55rem;
+    }
+
+    .scroll-divider {
+      width: 180px;
+      height: 18px;
+      margin: 0.2rem auto 1.25rem;
+      opacity: 0.8;
+    }
+
+    .scroll-body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.08rem, 2.4vw, 1.3rem);
+      line-height: 1.72;
+      font-weight: 600;
+      color: #3a2412;
+      max-width: 470px;
+      text-align: center;
+    }
+
+    .scroll-body p {
+      margin: 0 0 0.95rem;
+    }
+
+    .scroll-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .scroll-signature-wrap {
+      margin-top: 1.55rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .scroll-signature {
+      font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+      font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+      color: #2c180a;
+      line-height: 1.1;
+    }
+
+    .wax-seal {
+      width: 46px;
+      height: 46px;
+      filter: drop-shadow(0 3px 4px rgba(42, 18, 8, 0.45));
+    }
+
+    /* Ink-reveal animation states */
+    .ink-item {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(2.5px);
+      transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.9s ease;
+    }
+
+    .ink-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* ================= FLOATING DARK-GOLD CONTROL BAR ================= */
+    .control-bar {
+      position: relative;
+      z-index: 30;
+      margin-top: 1.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .scroll-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.56rem 1.12rem;
+      border-radius: 9999px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #ead7b7;
+      background: rgba(30, 21, 14, 0.84);
+      border: 1px solid rgba(200, 157, 84, 0.42);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .scroll-btn:hover {
+      background: rgba(62, 43, 25, 0.94);
+      border-color: rgba(226, 185, 112, 0.78);
+      color: #fff4df;
+      transform: translateY(-1px);
+    }
+
+    .scroll-btn:active {
+      transform: translateY(0);
+    }
+
+    .scroll-btn.whatsapp-btn {
+      border-color: rgba(74, 222, 128, 0.42);
+      color: #dcfce7;
+    }
+
+    .scroll-btn.whatsapp-btn:hover {
+      background: rgba(20, 68, 38, 0.92);
+      border-color: rgba(74, 222, 128, 0.8);
+      color: #ffffff;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(30, 20, 12, 0.96);
+      border: 1px solid rgba(200, 157, 84, 0.55);
+      color: #f5e6cc;
+      padding: 0.6rem 1.25rem;
+      border-radius: 9999px;
+      font-size: 0.98rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Warm Candlelight Glow & Floating Golden Embers -->
+  <div class="candle-glow" aria-hidden="true"></div>
+  <div class="embers-layer" id="embersLayer" aria-hidden="true"></div>
+
+  <!-- Shared SVG Definitions -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <defs>
+      <!-- Parchment Paper Grain Filter -->
+      <filter id="paperGrain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="5" result="noise" />
+        <feDiffuseLighting in="noise" lighting-color="#fff4dc" surfaceScale="1.6">
+          <feDistantLight azimuth="45" elevation="58" />
+        </feDiffuseLighting>
+      </filter>
+
+      <!-- Carved Bronze Finial Gradient -->
+      <linearGradient id="finialGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#4e3218" />
+        <stop offset="18%" stop-color="#a67c46" />
+        <stop offset="38%" stop-color="#e3c185" />
+        <stop offset="55%" stop-color="#9e713b" />
+        <stop offset="82%" stop-color="#5a391b" />
+        <stop offset="100%" stop-color="#2e1b0b" />
+      </linearGradient>
+
+      <!-- Finial SVG Symbol -->
+      <symbol id="finial-svg" viewBox="0 0 72 76">
+        <path d="M4,38 C4,34 10,31 18,30 L18,46 C10,45 4,42 4,38 Z" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1" />
+        <rect x="17" y="27" width="6" height="22" rx="2.5" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1" />
+        <path d="M23,28 L35,24 L35,52 L23,48 Z" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1" />
+        <rect x="35" y="13" width="11" height="50" rx="5" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1.2" />
+        <path d="M40.5,16 L40.5,60" stroke="#3b230f" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
+        <path d="M46,6 C54,6 64,12 68,14 L68,62 C64,64 54,70 46,70 Z" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1.2" />
+        <path d="M52,14 C58,18 58,58 52,62" fill="none" stroke="#f0d39a" stroke-width="1.2" opacity="0.55" />
+      </symbol>
+
+      <!-- Ornate Baroque Roller Crest Symbol -->
+      <symbol id="crest-svg" viewBox="0 0 240 68">
+        <g fill="none" stroke="#5b3d1e" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M120,8 L120,60" stroke-width="1.8" />
+          <path d="M120,10 C114,18 111,28 120,38 C129,28 126,18 120,10 Z" fill="#6b4824" fill-opacity="0.34" stroke-width="1.6" />
+          <circle cx="120" cy="24" r="3.5" fill="#5b3d1e" />
+          <path d="M108,24 C112,16 128,16 132,24" stroke-width="1.5" />
+          <path d="M104,34 C112,28 128,28 136,34" stroke-width="1.5" />
+
+          <!-- Left baroque scrolls -->
+          <path d="M118,54 C104,54 96,42 102,32 C106,26 113,29 112,35 C111,40 105,40 105,36" stroke-width="1.7" />
+          <path d="M114,56 C94,58 80,48 76,36 C73,26 84,22 90,30 C94,36 89,44 82,42" stroke-width="1.6" />
+          <path d="M98,54 C78,56 62,56 44,50 C54,48 64,44 72,38" stroke-width="1.4" />
+          <path d="M62,53 C46,56 30,55 18,52 C28,48 40,46 52,48" stroke-width="1.3" />
+          <path d="M92,26 C86,18 76,20 74,28" stroke-width="1.3" />
+          <path d="M106,20 C100,12 92,14 90,22" stroke-width="1.2" />
+
+          <!-- Right baroque scrolls (mirrored) -->
+          <g transform="translate(240, 0) scale(-1, 1)">
+            <path d="M118,54 C104,54 96,42 102,32 C106,26 113,29 112,35 C111,40 105,40 105,36" stroke-width="1.7" />
+            <path d="M114,56 C94,58 80,48 76,36 C73,26 84,22 90,30 C94,36 89,44 82,42" stroke-width="1.6" />
+            <path d="M98,54 C78,56 62,56 44,50 C54,48 64,44 72,38" stroke-width="1.4" />
+            <path d="M62,53 C46,56 30,55 18,52 C28,48 40,46 52,48" stroke-width="1.3" />
+            <path d="M92,26 C86,18 76,20 74,28" stroke-width="1.3" />
+            <path d="M106,20 C100,12 92,14 90,22" stroke-width="1.2" />
+          </g>
+        </g>
+      </symbol>
+
+      <!-- Vertical Ornate Side Filigree Border Symbol -->
+      <symbol id="side-filigree-svg" viewBox="0 0 54 520" preserveAspectRatio="none">
+        <g fill="none" stroke="#6c4b27" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14,12 C34,12 42,30 34,48 C28,60 14,58 14,46 C14,36 24,34 26,42" />
+          <path d="M14,12 C8,34 12,62 24,82 C16,96 14,116 20,136" />
+          <path d="M34,48 C30,68 20,82 14,98" stroke-width="1.3" />
+          <path d="M18,142 C34,146 38,166 28,178 C20,188 10,180 14,170 C18,162 26,166 24,172" />
+          <path d="M14,178 C28,194 36,214 26,232 C18,244 8,236 14,224 C18,216 26,220 22,226" />
+          <path d="M12,248 C28,242 40,250 40,260 C40,270 28,278 12,272" stroke-width="1.9" />
+          <circle cx="24" cy="260" r="5" fill="#6c4b27" fill-opacity="0.22" />
+          <g transform="translate(0, 520) scale(1, -1)">
+            <path d="M14,12 C34,12 42,30 34,48 C28,60 14,58 14,46 C14,36 24,34 26,42" />
+            <path d="M14,12 C8,34 12,62 24,82 C16,96 14,116 20,136" />
+            <path d="M34,48 C30,68 20,82 14,98" stroke-width="1.3" />
+            <path d="M18,142 C34,146 38,166 28,178 C20,188 10,180 14,170 C18,162 26,166 24,172" />
+            <path d="M14,178 C28,194 36,214 26,232 C18,244 8,236 14,224 C18,216 26,220 22,226" />
+          </g>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= CENTERED SCROLL STAGE ================= -->
+  <div class="stage-wrapper">
+    <main class="scroll-stage" id="scrollStage">
+      <!-- TOP ROLLER (spins UPWARD while opening, DOWNWARD while closing) -->
+      <div class="roller-assembly roller-top" aria-hidden="true">
+        <div class="finial finial-left">
+          <svg viewBox="0 0 72 76" class="w-full h-full"><use href="#finial-svg" /></svg>
+          <div class="finial-spin-overlay"></div>
+        </div>
+        <div class="roller-cylinder">
+          <div class="roller-track">
+            <div class="roller-tile">
+              <div class="roller-band left"></div>
+              <svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg>
+              <div class="roller-band right"></div>
+            </div>
+            <div class="roller-tile">
+              <div class="roller-band left"></div>
+              <svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg>
+              <div class="roller-band right"></div>
+            </div>
+            <div class="roller-tile">
+              <div class="roller-band left"></div>
+              <svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg>
+              <div class="roller-band right"></div>
+            </div>
+          </div>
+          <div class="roller-shading"></div>
+        </div>
+        <div class="finial finial-right">
+          <svg viewBox="0 0 72 76" class="w-full h-full"><use href="#finial-svg" /></svg>
+          <div class="finial-spin-overlay"></div>
+        </div>
+      </div>
+
+      <!-- MIDDLE-OUT UNFURLING PARCHMENT VIEWPORT -->
+      <div class="parchment-viewport" id="parchmentViewport">
+        <div class="parchment-sheet" id="parchmentSheet">
+          <!-- Paper Grain Texture Overlay -->
+          <svg class="parchment-grain" aria-hidden="true">
+            <rect width="100%" height="100%" filter="url(#paperGrain)" />
+          </svg>
+
+          <!-- Ornate Vertical Filigree Side Borders -->
+          <svg class="side-filigree left" aria-hidden="true"><use href="#side-filigree-svg" /></svg>
+          <svg class="side-filigree right" aria-hidden="true"><use href="#side-filigree-svg" /></svg>
+
+          <!-- Calligraphy Text Content (revealed sequentially AFTER opening) -->
+          <article class="scroll-content" id="scrollContent">
+            <h1 class="scroll-title ink-item" id="displayTitle">Royal Proclamation</h1>
+
+            <svg class="scroll-divider ink-item" viewBox="0 0 180 20" aria-hidden="true">
+              <g fill="none" stroke="#5c3d22" stroke-width="1.3" stroke-linecap="round">
+                <path d="M8,10 L72,10" />
+                <path d="M108,10 L172,10" />
+                <path d="M90,3 L97,10 L90,17 L83,10 Z" fill="#5c3d22" fill-opacity="0.25" />
+                <circle cx="76" cy="10" r="1.8" fill="#5c3d22" />
+                <circle cx="104" cy="10" r="1.8" fill="#5c3d22" />
+              </g>
+            </svg>
+
+            <div class="scroll-body" id="displayBody"></div>
+
+            <div class="scroll-signature-wrap ink-item" id="displaySignatureWrap">
+              <div class="scroll-signature" id="displaySignature">The Keeper of Chronicles</div>
+              <svg class="wax-seal" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxGrad" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#c9362b" />
+                    <stop offset="55%" stop-color="#8e1b16" />
+                    <stop offset="100%" stop-color="#4e0c0a" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M32,4 C39,4 43,7 49,9 C55,11 58,18 59,25 C60,32 58,39 55,46 C52,53 45,57 38,59 C31,61 23,59 17,55 C11,51 6,45 5,37 C4,29 7,21 11,15 C15,9 24,4 32,4 Z"
+                  fill="url(#waxGrad)"
+                />
+                <circle cx="32" cy="32" r="20" fill="none" stroke="#d8685c" stroke-width="1.4" opacity="0.5" />
+                <path
+                  d="M32,20 L35,28 L43,28 L37,33 L39,41 L32,36 L25,41 L27,33 L21,28 L29,28 Z"
+                  fill="#5e0f0c"
+                  stroke="#d66c60"
+                  stroke-width="0.9"
+                  opacity="0.85"
+                />
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROLLER (spins DOWNWARD while opening, UPWARD while closing) -->
+      <div class="roller-assembly roller-bottom" aria-hidden="true">
+        <div class="finial finial-left">
+          <svg viewBox="0 0 72 76" class="w-full h-full"><use href="#finial-svg" /></svg>
+          <div class="finial-spin-overlay"></div>
+        </div>
+        <div class="roller-cylinder">
+          <div class="roller-track">
+            <div class="roller-tile">
+              <div class="roller-band left"></div>
+              <svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg>
+              <div class="roller-band right"></div>
+            </div>
+            <div class="roller-tile">
+              <div class="roller-band left"></div>
+              <svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg>
+              <div class="roller-band right"></div>
+            </div>
+            <div class="roller-tile">
+              <div class="roller-band left"></div>
+              <svg class="roller-crest" viewBox="0 0 240 68"><use href="#crest-svg" /></svg>
+              <div class="roller-band right"></div>
+            </div>
+          </div>
+          <div class="roller-shading"></div>
+        </div>
+        <div class="finial finial-right">
+          <svg viewBox="0 0 72 76" class="w-full h-full"><use href="#finial-svg" /></svg>
+          <div class="finial-spin-overlay"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= FLOATING DARK-GOLD CONTROL BAR ================= -->
+    <nav class="control-bar" aria-label="Scroll controls">
+      <button type="button" id="toggleRollBtn" class="scroll-btn">
+        <span id="toggleRollIcon">▲</span>
+        <span id="toggleRollLabel">Roll Up</span>
+      </button>
+
+      <button type="button" id="editBtn" class="scroll-btn">
+        <span>✎</span>
+        <span>Edit Message</span>
+      </button>
+
+      <button type="button" id="whatsappBtn" class="scroll-btn whatsapp-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.97.57 3.81 1.56 5.36L2 22l4.78-1.54A9.93 9.93 0 0 0 12.03 22C17.55 22 22.04 17.51 22.04 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.43 1.34-1.98 1.41-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.73.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.18 1.42z"/>
+        </svg>
+        <span>Share on WhatsApp</span>
+      </button>
+
+      <button type="button" id="copyLinkBtn" class="scroll-btn">
+        <span>🔗</span>
+        <span>Copy Link</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= EDIT MESSAGE MODAL ================= -->
+  <div
+    id="editModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editModalTitle"
+  >
+    <div class="w-full max-w-md rounded-2xl border border-amber-500/30 bg-[#1a130d] p-6 text-amber-50 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2
+          id="editModalTitle"
+          class="text-xl font-semibold tracking-wide text-amber-200"
+          style="font-family: 'Cinzel Decorative', Georgia, serif;"
+        >
+          Inscribe Scroll
+        </h2>
+        <button
+          type="button"
+          id="closeModalBtn"
+          class="text-amber-200/70 hover:text-amber-100 text-2xl leading-none px-2"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="editForm" class="space-y-4">
+        <div>
+          <label for="inputTitle" class="block text-sm text-amber-200/80 mb-1">Heading</label>
+          <input
+            id="inputTitle"
+            type="text"
+            class="w-full rounded-lg border border-amber-500/30 bg-[#110c08] px-3 py-2 text-amber-50 focus:border-amber-400 focus:outline-none"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="inputBody" class="block text-sm text-amber-200/80 mb-1">
+            Message (separate paragraphs with a blank line)
+          </label>
+          <textarea
+            id="inputBody"
+            rows="5"
+            class="w-full rounded-lg border border-amber-500/30 bg-[#110c08] px-3 py-2 text-amber-50 focus:border-amber-400 focus:outline-none resize-y"
+            required
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="inputSignature" class="block text-sm text-amber-200/80 mb-1">Signature</label>
+          <input
+            id="inputSignature"
+            type="text"
+            class="w-full rounded-lg border border-amber-500/30 bg-[#110c08] px-3 py-2 text-amber-50 focus:border-amber-400 focus:outline-none"
+          />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            id="cancelModalBtn"
+            class="rounded-full px-4 py-2 text-sm text-amber-200/80 hover:text-amber-100 transition"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-full bg-amber-700/85 hover:bg-amber-600 px-5 py-2 text-sm font-semibold text-amber-50 border border-amber-400/40 transition"
+          >
+            Inscribe &amp; Replay
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const OPEN_DURATION_MS = 2200;
+
+      // DOM References
+      const scrollStage = document.getElementById('scrollStage');
+      const parchmentViewport = document.getElementById('parchmentViewport');
+      const parchmentSheet = document.getElementById('parchmentSheet');
+      const displayTitle = document.getElementById('displayTitle');
+      const displayBody = document.getElementById('displayBody');
+      const displaySignature = document.getElementById('displaySignature');
+      const displaySignatureWrap = document.getElementById('displaySignatureWrap');
+      const embersLayer = document.getElementById('embersLayer');
+
+      const toggleRollBtn = document.getElementById('toggleRollBtn');
+      const toggleRollLabel = document.getElementById('toggleRollLabel');
+      const toggleRollIcon = document.getElementById('toggleRollIcon');
+
+      const editBtn = document.getElementById('editBtn');
+      const editModal = document.getElementById('editModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const editForm = document.getElementById('editForm');
+      const inputTitle = document.getElementById('inputTitle');
+      const inputBody = document.getElementById('inputBody');
+      const inputSignature = document.getElementById('inputSignature');
+
+      const whatsappBtn = document.getElementById('whatsappBtn');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      const toast = document.getElementById('toast');
+
+      // Default Scroll Content
+      let scrollData = {
+        title: 'Royal Proclamation',
+        body: [
+          'Hear ye, traveler of distant lands, for this ancient parchment unfurls from its seal to greet you with timeless tidings.',
+          'May wisdom guide your quill, may courage light your path through shadowed nights, and may every chapter you inscribe endure across the ages.',
+          'Keep this scroll as a token of honor and wonder.'
+        ].join('\n\n'),
+        signature: 'The Keeper of Chronicles'
+      };
+
+      let isOpen = false;
+      let isAnimating = false;
+      let timers = [];
+
+      function clearAllTimers() {
+        timers.forEach((id) => clearTimeout(id));
+        timers = [];
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      // Generate subtle floating golden embers in the background
+      function createEmbers() {
+        const count = 20;
+        for (let i = 0; i < count; i++) {
+          const ember = document.createElement('span');
+          ember.className = 'ember';
+          const size = (2 + Math.random() * 3.2).toFixed(1);
+          ember.style.width = size + 'px';
+          ember.style.height = size + 'px';
+          ember.style.left = (Math.random() * 100).toFixed(1) + '%';
+          ember.style.setProperty('--drift', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
+          ember.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + 's';
+          ember.style.animationDelay = (Math.random() * 8).toFixed(1) + 's';
+          embersLayer.appendChild(ember);
+        }
+      }
+
+      // Read shared URL query parameters (?t=...&m=...&s=...) on page load
+      function loadFromQueryParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const t = params.get('t');
+          const m = params.get('m');
+          const s = params.get('s');
+          if (t !== null && t.trim()) scrollData.title = t.trim();
+          if (m !== null && m.trim()) scrollData.body = m.trim();
+          if (s !== null) scrollData.signature = s.trim();
+        } catch (err) {
+          // Gracefully ignore malformed query strings
+        }
+      }
+
+      // Build shareable URL with encoded query parameters
+      function buildShareUrl() {
+        const baseUrl = window.location.origin && window.location.origin !== 'null'
+          ? window.location.origin + window.location.pathname
+          : window.location.href.split('?')[0];
+        const params = new URLSearchParams();
+        params.set('t', scrollData.title);
+        params.set('m', scrollData.body);
+        params.set('s', scrollData.signature);
+        return baseUrl + '?' + params.toString();
+      }
+
+      // Render text content into parchment (initially hidden with opacity: 0)
+      function renderScrollText() {
+        displayTitle.textContent = scrollData.title;
+        displayTitle.classList.remove('revealed');
+
+        const divider = document.querySelector('.scroll-divider');
+        if (divider) divider.classList.remove('revealed');
+
+        displayBody.innerHTML = '';
+        const paragraphs = scrollData.body
+          .split(/\n\s*\n/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+
+        paragraphs.forEach((text) => {
+          const p = document.createElement('p');
+          p.className = 'ink-item';
+          p.textContent = text;
+          displayBody.appendChild(p);
+        });
+
+        displaySignature.textContent = scrollData.signature;
+        displaySignatureWrap.style.display = scrollData.signature.trim() ? 'flex' : 'none';
+        displaySignatureWrap.classList.remove('revealed');
+      }
+
+      // Sequentially reveal calligraphy text ONLY AFTER the scroll finishes opening
+      function revealTextSequentially() {
+        const items = parchmentSheet.querySelectorAll('.ink-item');
+        items.forEach((item, index) => {
+          const t = setTimeout(() => {
+            item.classList.add('revealed');
+          }, index * 380);
+          timers.push(t);
+        });
+      }
+
+      function hideTextImmediately() {
+        const items = parchmentSheet.querySelectorAll('.ink-item');
+        items.forEach((item) => item.classList.remove('revealed'));
+      }
+
+      // Restart CSS roller spin animations cleanly
+      function triggerRollerAnimation(modeClass) {
+        scrollStage.classList.remove('is-opening', 'is-closing');
+        void scrollStage.offsetWidth; // Force reflow so keyframes replay cleanly
+        scrollStage.classList.add(modeClass);
+      }
+
+      // Open symmetrically from the middle with spinning top & bottom rollers
+      function unrollScroll() {
+        clearAllTimers();
+        hideTextImmediately();
+        isAnimating = true;
+        isOpen = true;
+        updateToggleButton();
+
+        // Measure full natural height of the fixed inner parchment sheet
+        const targetHeight = parchmentSheet.offsetHeight;
+        triggerRollerAnimation('is-opening');
+        parchmentViewport.style.height = targetHeight + 'px';
+
+        // Reveal calligraphy text only AFTER the 2.2s opening finishes
+        const revealTimer = setTimeout(() => {
+          isAnimating = false;
+          revealTextSequentially();
+        }, OPEN_DURATION_MS + 60);
+        timers.push(revealTimer);
+      }
+
+      // Roll shut symmetrically back into the middle with reverse-spinning rollers
+      function rollUpScroll(callback) {
+        clearAllTimers();
+        isAnimating = true;
+        isOpen = false;
+        updateToggleButton();
+        hideTextImmediately();
+
+        const rollTimer = setTimeout(() => {
+          triggerRollerAnimation('is-closing');
+          parchmentViewport.style.height = '0px';
+
+          const doneTimer = setTimeout(() => {
+            isAnimating = false;
+            if (typeof callback === 'function') callback();
+          }, OPEN_DURATION_MS + 40);
+          timers.push(doneTimer);
+        }, 220);
+        timers.push(rollTimer);
+      }
+
+      function updateToggleButton() {
+        if (isOpen) {
+          toggleRollLabel.textContent = 'Roll Up';
+          toggleRollIcon.textContent = '▲';
+        } else {
+          toggleRollLabel.textContent = 'Unroll Scroll';
+          toggleRollIcon.textContent = '▼';
+        }
+      }
+
+      // Keep viewport height synced with inner parchment sheet on resize when open
+      window.addEventListener('resize', () => {
+        if (isOpen && !isAnimating) {
+          parchmentViewport.style.height = parchmentSheet.offsetHeight + 'px';
+        }
+      });
+
+      // Toggle Roll Up / Unroll
+      toggleRollBtn.addEventListener('click', () => {
+        if (isOpen) {
+          rollUpScroll();
+        } else {
+          unrollScroll();
+        }
+      });
+
+      // Edit Modal Controls
+      function openEditModal() {
+        inputTitle.value = scrollData.title;
+        inputBody.value = scrollData.body;
+        inputSignature.value = scrollData.signature;
+        editModal.classList.remove('hidden');
+        editModal.classList.add('flex');
+      }
+
+      function closeEditModal() {
+        editModal.classList.add('hidden');
+        editModal.classList.remove('flex');
+      }
+
+      editBtn.addEventListener('click', openEditModal);
+      closeModalBtn.addEventListener('click', closeEditModal);
+      cancelModalBtn.addEventListener('click', closeEditModal);
+
+      editModal.addEventListener('click', (e) => {
+        if (e.target === editModal) closeEditModal();
+      });
+
+      editForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        scrollData.title = inputTitle.value.trim() || 'Untitled Scroll';
+        scrollData.body = inputBody.value.trim();
+        scrollData.signature = inputSignature.value.trim();
+        closeEditModal();
+
+        if (isOpen) {
+          rollUpScroll(() => {
+            renderScrollText();
+            setTimeout(unrollScroll, 220);
+          });
+        } else {
+          renderScrollText();
+          setTimeout(unrollScroll, 150);
+        }
+      });
+
+      // Share on WhatsApp
+      whatsappBtn.addEventListener('click', () => {
+        const shareUrl = buildShareUrl();
+        const inviteText = `📜 *${scrollData.title}*\nA royal parchment scroll awaits you—tap to unfurl:\n${shareUrl}`;
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(inviteText)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      // Copy Link (iframe-safe using document.execCommand)
+      copyLinkBtn.addEventListener('click', () => {
+        const shareUrl = buildShareUrl();
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = shareUrl;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast('Scroll link copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy link automatically.');
+        }
+      });
+
+      // Initialize on Page Load
+      window.addEventListener('load', () => {
+        createEmbers();
+        loadFromQueryParams();
+        renderScrollText();
+
+        // Auto-open symmetrically from the middle ~500ms after load
+        const startTimer = setTimeout(() => {
+          unrollScroll();
+        }, 500);
+        timers.push(startTimer);
+      });
+    })();
+  </script>
+</body>
+</html>
