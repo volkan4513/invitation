@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Antique Parchment Scroll</title>
-  <meta name="claude:search" content="An animated antique parchment scroll that unrolls in 3D between two bronze-capped rods, then inks in a custom message line by line. Visitors can edit the heading, message and signature, replay the unrolling, and share it on WhatsApp or by link. Candlelit dark background with floating embers; falls back to a 2D animation on older phones." />
+  <meta name="claude:search" content="An animated antique parchment scroll that unrolls in 3D between two bronze-capped rods, then inks in a message line by line. Tap to unroll it, double tap to roll it up; it tilts with the phone. Candlelit dark background with floating embers; falls back to a 2D animation on older phones." />
 
   <!-- Start the 3D library download straight away (only where the 3D version
        may run), so it loads alongside the fonts instead of after them. -->
@@ -64,12 +64,18 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      overflow-x: hidden;
+      height: 100%;
+      overflow: hidden;            /* the page never scrolls */
+      overscroll-behavior: none;
+      touch-action: manipulation;  /* no double-tap zoom, so double tap can roll the scroll up */
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     body {
-      min-height: 100vh;
-      min-height: 100dvh; /* no jump when the mobile address bar hides */
+      height: 100vh;
+      height: 100dvh; /* no jump when the mobile address bar hides */
       background:
         radial-gradient(circle at 50% 46%, rgba(174, 118, 52, 0.24) 0%, rgba(46, 28, 13, 0.4) 38%, rgba(8, 6, 5, 0.98) 82%),
         #070504;
@@ -79,7 +85,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem 0.75rem 2.25rem;
+      padding: 0.75rem;
       position: relative;
     }
 
@@ -137,8 +143,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      min-height: 0;          /* stays the size of the window; the stage is scaled to fit inside */
       opacity: 0;
       transition: opacity 0.6s ease;
+      cursor: pointer;
     }
 
     .stage-wrapper.ready { opacity: 1; }
@@ -463,195 +471,6 @@
       transition: none !important;
     }
 
-    /* ================= CONTROL BAR ================= */
-    .control-bar {
-      position: relative;
-      z-index: 30;
-      margin-top: 1.65rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-    }
-
-    .scroll-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      min-height: 44px;
-      padding: 0.56rem 1.12rem;
-      border-radius: 9999px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-decoration: none;
-      color: #ead7b7;
-      background: rgba(30, 21, 14, 0.84);
-      border: 1px solid rgba(200, 157, 84, 0.42);
-      cursor: pointer;
-      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-    }
-
-    .scroll-btn:hover {
-      background: rgba(62, 43, 25, 0.94);
-      border-color: rgba(226, 185, 112, 0.78);
-      color: #fff4df;
-      transform: translateY(-1px);
-    }
-
-    .scroll-btn:active { transform: translateY(0); }
-
-    .scroll-btn:focus-visible {
-      outline: 2px solid #e2b970;
-      outline-offset: 2px;
-    }
-
-    .scroll-btn.whatsapp-btn {
-      border-color: rgba(74, 222, 128, 0.42);
-      color: #dcfce7;
-    }
-
-    .scroll-btn.whatsapp-btn:hover {
-      background: rgba(20, 68, 38, 0.92);
-      border-color: rgba(74, 222, 128, 0.8);
-      color: #ffffff;
-    }
-
-    /* ================= EDIT MODAL ================= */
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-    }
-
-    .modal.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 28rem;
-      border-radius: 1rem;
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      background: #1a130d;
-      padding: 1.5rem;
-      color: #fffbeb;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-    }
-
-    .modal-head h2 {
-      margin: 0;
-      font-family: 'Cinzel Decorative', Georgia, serif;
-      font-size: 1.25rem;
-      color: #fde68a;
-    }
-
-    .modal-x {
-      background: none;
-      border: 0;
-      color: rgba(253, 230, 138, 0.7);
-      font-size: 1.6rem;
-      line-height: 1;
-      min-width: 44px;
-      min-height: 44px;
-      cursor: pointer;
-    }
-
-    .field { margin-bottom: 1rem; }
-
-    .field label {
-      display: block;
-      font-size: 0.9rem;
-      color: rgba(253, 230, 138, 0.8);
-      margin-bottom: 0.3rem;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      border-radius: 0.5rem;
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      background: #110c08;
-      color: #fffbeb;
-      padding: 0.55rem 0.75rem;
-      font: 16px/1.45 'Cormorant Garamond', Georgia, serif;
-    }
-
-    .field textarea { resize: vertical; }
-
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: #fbbf24;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.5rem;
-      padding-top: 0.5rem;
-    }
-
-    .btn-ghost,
-    .btn-main {
-      min-height: 44px;
-      border-radius: 9999px;
-      padding: 0 1.2rem;
-      font: 600 0.95rem 'Cormorant Garamond', Georgia, serif;
-      cursor: pointer;
-    }
-
-    .btn-ghost {
-      background: none;
-      border: 0;
-      color: rgba(253, 230, 138, 0.8);
-    }
-
-    .btn-main {
-      background: rgba(180, 83, 9, 0.85);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      color: #fffbeb;
-    }
-
-    .btn-main:hover { background: #d97706; }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(30, 20, 12, 0.96);
-      border: 1px solid rgba(200, 157, 84, 0.55);
-      color: #f5e6cc;
-      padding: 0.6rem 1.25rem;
-      border-radius: 9999px;
-      font-size: 0.98rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      z-index: 70;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .candle-glow { animation: none; }
       .embers-layer { display: none; }
@@ -680,7 +499,7 @@
        fallback) but is invisible while the 3D scene draws it. */
     .webgl .scroll-stage {
       opacity: 0;
-      touch-action: pan-y;
+      touch-action: none;   /* a sideways drag tilts the 3D scroll */
     }
 
     /* Round loader, shown while the 3D scene is getting ready */
@@ -891,60 +710,8 @@
       </div>
     </main>
 
-    <nav class="control-bar" aria-label="Scroll controls">
-      <button type="button" id="toggleRollBtn" class="scroll-btn">
-        <span id="toggleRollIcon" aria-hidden="true">▼</span>
-        <span id="toggleRollLabel">Unroll Scroll</span>
-      </button>
-
-      <button type="button" id="editBtn" class="scroll-btn">
-        <span aria-hidden="true">✎</span>
-        <span>Edit Message</span>
-      </button>
-
-      <a id="whatsappBtn" class="scroll-btn whatsapp-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.97.57 3.81 1.56 5.36L2 22l4.78-1.54A9.93 9.93 0 0 0 12.03 22C17.55 22 22.04 17.51 22.04 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.43 1.34-1.98 1.41-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.73.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.18 1.42z"/>
-        </svg>
-        <span>Share on WhatsApp</span>
-      </a>
-
-      <button type="button" id="copyLinkBtn" class="scroll-btn">
-        <span aria-hidden="true">🔗</span>
-        <span>Copy Link</span>
-      </button>
-    </nav>
   </div>
 
-  <!-- EDIT MESSAGE MODAL -->
-  <div id="editModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="editModalTitle">Inscribe Scroll</h2>
-        <button type="button" id="closeModalBtn" class="modal-x" aria-label="Close">&times;</button>
-      </div>
-      <form id="editForm">
-        <div class="field">
-          <label for="inputTitle">Heading</label>
-          <input id="inputTitle" type="text" required />
-        </div>
-        <div class="field">
-          <label for="inputBody">Message (separate paragraphs with a blank line)</label>
-          <textarea id="inputBody" rows="5" required></textarea>
-        </div>
-        <div class="field">
-          <label for="inputSignature">Signature</label>
-          <input id="inputSignature" type="text" />
-        </div>
-        <div class="modal-actions">
-          <button type="button" id="cancelModalBtn" class="btn-ghost">Cancel</button>
-          <button type="submit" class="btn-main">Inscribe &amp; Replay</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     /* ===================================================================
@@ -979,18 +746,6 @@
       var displaySignatureWrap = $('displaySignatureWrap');
       var embersLayer = $('embersLayer');
 
-      var toggleRollBtn = $('toggleRollBtn');
-      var toggleRollLabel = $('toggleRollLabel');
-      var toggleRollIcon = $('toggleRollIcon');
-      var editBtn = $('editBtn');
-      var editModal = $('editModal');
-      var editForm = $('editForm');
-      var inputTitle = $('inputTitle');
-      var inputBody = $('inputBody');
-      var inputSignature = $('inputSignature');
-      var whatsappBtn = $('whatsappBtn');
-      var copyLinkBtn = $('copyLinkBtn');
-      var toast = $('toast');
 
       var scrollData = {
         title: 'Lorem Ipsum',
@@ -1028,14 +783,6 @@
       function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
       function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
-      var toastTimer = 0;
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
-      }
-
       /* ---------- embers ---------- */
       function createEmbers() {
         for (var i = 0; i < 20; i++) {
@@ -1052,7 +799,7 @@
         }
       }
 
-      /* ---------- share URL (?t=&m=&s=) ---------- */
+      /* ---------- custom text from the link (?t=&m=&s=) ---------- */
       function loadFromQueryParams() {
         try {
           var params = new URLSearchParams(window.location.search);
@@ -1061,17 +808,6 @@
           if (m !== null && m.trim()) scrollData.body = m.trim();
           if (s !== null) scrollData.signature = s.trim();
         } catch (err) { /* ignore malformed query strings */ }
-      }
-
-      function buildShareUrl() {
-        var baseUrl = window.location.origin && window.location.origin !== 'null'
-          ? window.location.origin + window.location.pathname
-          : window.location.href.split('?')[0];
-        var params = new URLSearchParams();
-        params.set('t', scrollData.title);
-        params.set('m', scrollData.body);
-        params.set('s', scrollData.signature);
-        return baseUrl + '?' + params.toString();
       }
 
       /* ---------- text ---------- */
@@ -1201,7 +937,6 @@
         clearTimers();
         pendingClose = null;
         Core.isOpen = true;
-        updateToggleButton();
         hideText();
         Core.emit('opening');
         animateTo(1);
@@ -1211,7 +946,6 @@
         clearTimers();
         pendingClose = callback || null;
         Core.isOpen = false;
-        updateToggleButton();
         var hadText = anyRevealed();
         hideText();
         Core.emit('closing');
@@ -1223,101 +957,55 @@
       Core.open = openScroll;
       Core.close = closeScroll;
 
-      function updateToggleButton() {
-        toggleRollLabel.textContent = Core.isOpen ? 'Roll Up' : 'Unroll Scroll';
-        toggleRollIcon.textContent = Core.isOpen ? '▲' : '▼';
-      }
-
-      toggleRollBtn.addEventListener('click', function () {
-        if (Core.isOpen) closeScroll();
-        else openScroll();
+      /* ---------- tap to unroll, double tap to roll up ---------- */
+      var TAP_GAP = 300;   // ms: a second tap within this is a double tap
+      var tapTimer = 0;
+      document.addEventListener('click', function () {
+        if (!Core.ready) return;
+        if (tapTimer) {                       // second tap: roll up
+          clearTimeout(tapTimer);
+          tapTimer = 0;
+          if (Core.isOpen) closeScroll();
+          return;
+        }
+        tapTimer = setTimeout(function () {   // single tap: unroll
+          tapTimer = 0;
+          if (!Core.isOpen) openScroll();
+        }, TAP_GAP);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!Core.ready || e.repeat) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (Core.isOpen) closeScroll(); else openScroll();
+        }
       });
 
+      /* ---------- scale the scroll to the window (the page does not scroll) ----------
+         The scroll is laid out at its natural size, then scaled up or down so it
+         fills about 94% of the window's height (or 96% of its width, if that is
+         smaller). The 3D version reads Core.fit and draws at the same scale. */
+      Core.fit = 1;
+      Core.refit = function () { measure(); fitStage(); };
+      function fitStage() {
+        var w = stage.offsetWidth, h = stage.offsetHeight;
+        if (!w || !h) return;
+        var fit = Math.min(window.innerWidth * 0.96 / w, window.innerHeight * 0.94 / h);
+        fit = Math.max(0.3, Math.min(2.5, fit));
+        if (Math.abs(fit - Core.fit) < 0.001) return;
+        Core.fit = fit;
+        wrapper.style.transform = 'scale(' + fit.toFixed(4) + ')';
+        Core.emit('fit');
+      }
+
       /* ---------- keep sizes in sync ---------- */
-      function resync() { measure(); render(); }
+      function resync() { measure(); fitStage(); render(); }
       if ('ResizeObserver' in window) {
         var sizeWatcher = new ResizeObserver(resync);
         sizeWatcher.observe(sheet);
         sizeWatcher.observe(stage);
       }
       window.addEventListener('resize', resync);
-
-      /* ---------- edit modal ---------- */
-      function openEditModal() {
-        inputTitle.value = scrollData.title;
-        inputBody.value = scrollData.body;
-        inputSignature.value = scrollData.signature;
-        editModal.classList.add('open');
-        setTimeout(function () { inputTitle.focus(); }, 30);
-      }
-
-      function closeEditModal() {
-        editModal.classList.remove('open');
-        editBtn.focus();
-      }
-
-      editBtn.addEventListener('click', openEditModal);
-      $('closeModalBtn').addEventListener('click', closeEditModal);
-      $('cancelModalBtn').addEventListener('click', closeEditModal);
-      editModal.addEventListener('click', function (e) { if (e.target === editModal) closeEditModal(); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && editModal.classList.contains('open')) closeEditModal();
-      });
-
-      editForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        scrollData.title = inputTitle.value.trim() || 'Untitled Scroll';
-        scrollData.body = inputBody.value.trim();
-        scrollData.signature = inputSignature.value.trim();
-        closeEditModal();
-
-        if (Core.t > 0) {
-          closeScroll(function () {
-            renderScrollText();
-            later(openScroll, 250);
-          });
-        } else {
-          renderScrollText();
-          later(openScroll, 150);
-        }
-      });
-
-      /* ---------- sharing ---------- */
-      function refreshWhatsAppLink() {
-        var inviteText = '📜 *' + scrollData.title + '*\nA royal parchment scroll awaits you—tap to unfurl:\n' + buildShareUrl();
-        whatsappBtn.href = 'https://wa.me/?text=' + encodeURIComponent(inviteText);
-      }
-      // A real link (not window.open) so it works inside in-app browsers too.
-      ['pointerdown', 'focus', 'click'].forEach(function (ev) {
-        whatsappBtn.addEventListener(ev, refreshWhatsAppLink);
-      });
-
-      copyLinkBtn.addEventListener('click', function () {
-        var url = buildShareUrl();
-        function fallback() {
-          try {
-            var temp = document.createElement('textarea');
-            temp.value = url;
-            temp.setAttribute('readonly', '');
-            temp.style.position = 'fixed';
-            temp.style.opacity = '0';
-            document.body.appendChild(temp);
-            temp.select();
-            var ok = document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast(ok ? 'Scroll link copied to clipboard!' : 'Unable to copy link automatically.');
-          } catch (err) {
-            showToast('Unable to copy link automatically.');
-          }
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(function () {
-            showToast('Scroll link copied to clipboard!');
-          }, fallback);
-        } else {
-          fallback();
-        }
-      });
 
       /* ---------- start ---------- */
       loadFromQueryParams();
@@ -1331,6 +1019,7 @@
         return Core.beforeStart; // an add-on (e.g. the WebGL version) can hold the start until it is ready
       }).then(function () {
         measure();
+        fitStage();
         render();
         wrapper.classList.add('ready');
         document.documentElement.classList.remove('loading3d');
@@ -1581,10 +1270,21 @@
       }
 
       /* ---------- parchment + ink, painted from the live HTML layout ---------- */
+      // The page scales the stage to fit the window. The textures are painted
+      // from the unscaled layout (positions in the sheet's own CSS px), so the
+      // scale is lifted while measuring; nothing is drawn on screen in between.
       function paintTextures(maxTex, grain) {
+        var wrap = document.getElementById('stageWrapper');
+        var prev = wrap.style.transform;
+        wrap.style.transform = 'none';
+        try { return paintSheet(maxTex, grain); }
+        finally { wrap.style.transform = prev; }
+      }
+
+      function paintSheet(maxTex, grain) {
         var sheet = Core.sheet;
         var W = sheet.offsetWidth, H = sheet.offsetHeight;
-        var dpr = Math.min(2.5, Math.max(2, window.devicePixelRatio || 1));
+        var dpr = Math.min(2.5, Math.max(2, window.devicePixelRatio || 1)) * Math.max(1, Core.fit || 1);   // sharp at the scaled size
         dpr = Math.min(dpr, maxTex / W, maxTex / H);
         var cw = Math.round(W * dpr), ch = Math.round(H * dpr);
 
@@ -1665,8 +1365,9 @@
       function barrelCanvas(L, r, D, flip) {
         var C = 2 * Math.PI * r;
         var c = document.createElement('canvas');
-        c.width = Math.min(2048, Math.round(L * 2.5));
-        c.height = Math.min(1024, Math.round(C * 3));
+        var up = Math.max(1, Core.fit || 1);
+        c.width = Math.min(2048, Math.round(L * 2.5 * up));
+        c.height = Math.min(1024, Math.round(C * 3 * up));
         var g = c.getContext('2d');
         g.scale(c.width / L, c.height / C);
         var lg = g.createLinearGradient(0, 0, L, 0);
@@ -1921,7 +1622,7 @@
             FW: fin.offsetWidth, L: cyl.offsetWidth, D: cyl.offsetHeight
           };
           d.r = d.D / 2;
-          var key = [d.RW, d.RH, d.FW, d.L, d.D].join('x');
+          var key = [d.RW, d.RH, d.FW, d.L, d.D, Math.round(Math.max(1, Core.fit || 1) * 4)].join('x');
           if (!dims || dims.key !== key) { d.key = key; dims = d; buildRollers(d); }
 
           var tex = paintTextures(maxTex, grain);
@@ -1987,15 +1688,17 @@
 
         var viewW = 0, viewH = 0;
         var yawK = 1;   // less sideways turn on narrow screens, so the knobs stay on screen
+        var phoneFit = 1;
         function frameCamera() {
           var vw = window.innerWidth, vh = window.innerHeight;
           if (vw !== viewW || vh !== viewH) {
             viewW = vw; viewH = vh;
             yawK = Math.min(1, Math.max(0.45, (vw - 100) / 660));
-            var fit = Math.min(1, Math.max(0.92, 0.92 + (vw - 400) / 2500));   // room for the tilt on phones
-            group.scale.set(fit, fit, fit);
+            phoneFit = Math.min(1, Math.max(0.92, 0.92 + (vw - 400) / 2500));   // room for the tilt on phones
             renderer.setSize(vw, vh, false);
           }
+          var k = phoneFit * (Core.fit || 1);   // the page shrinks the stage to fit short screens
+          group.scale.set(k, k, k);
           var rect = Core.stage.getBoundingClientRect();
           var dist = vh / (2 * Math.tan(15 * DEG));     // 1 unit = 1 CSS pixel at the paper
           camera.fov = 30;
@@ -2097,7 +1800,12 @@
           setBadge('2D (graphics reset)');
         });
 
+        Core.refit();   // know the on-screen scale first, so the textures are painted once at the right size
         rebuild();
+        Core.on('fit', function () {
+          clearTimeout(rebuildTimer);
+          rebuildTimer = setTimeout(rebuild, 200);
+        });
         document.body.classList.add('webgl');
         setMode('sway');
         requestAnimationFrame(loop);
