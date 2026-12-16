@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parchment scroll: three versions</title>
-  <meta name="claude:search" content="A side-by-side picker for three versions of an animated antique parchment scroll: a fixed 2D animation, a CSS 3D version with real cylinder rollers, and a WebGL 3D version where the paper winds onto the rods. Switch tabs to compare, and preview at phone width. Dark candlelit look with bronze and parchment tones." />
+  <title>Parchment scroll: two versions</title>
+  <meta name="claude:search" content="A side-by-side picker for two versions of an animated antique parchment scroll: a fixed 2D animation and a WebGL 3D version where the paper winds onto the rods. Switch tabs to compare, and preview at phone width. Dark candlelit look with bronze and parchment tones." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -43,7 +43,7 @@
     .note { margin: 0; color: var(--mute); font-size: 15px; }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       max-width: 1240px;
       margin: 0 auto;
@@ -118,12 +118,11 @@
 <body>
   <header>
     <div class="top">
-      <h1>Parchment scroll: three versions</h1>
+      <h1>Parchment scroll: two versions</h1>
       <p class="note">Each tab is a complete page. The bottom-left label shows which mode is running.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Versions">
       <button class="tab" role="tab" id="tab-v1" aria-selected="true"><b>v1 · Fixed 2D</b><span>Your design, animation fixed. Runs on every phone.</span></button>
-      <button class="tab" role="tab" id="tab-v2" aria-selected="false"><b>v2 · CSS 3D</b><span>Real 3D rollers and tilt. Light, no extra libraries.</span></button>
       <button class="tab" role="tab" id="tab-v3" aria-selected="false"><b>v3 · WebGL 3D</b><span>Paper winds onto the rods. Newer phones; 2D on others.</span></button>
     </div>
     <div class="bar">
@@ -141,8 +140,7 @@
     {
       const versions = {
         v1: { file: 'v1-fixed-2d.html', about: 'Rollers now roll at the speed the paper moves, reversing mid-way is smooth, nothing stutters on phones, and text never gets cut off.' },
-        v2: { file: 'v2-css-3d.html', about: 'Rollers are true 3D cylinders with turned bronze knobs and moving light. Tilts with the mouse, a sideways drag, or phone motion when hosted on your own HTTPS site.' },
-        v3: { file: 'v3-webgl-3d.html', about: 'A lit 3D scene: the paper is wound onto the rods and the rolls get thinner as it opens; the ink appears top to bottom. Falls back to v1 on older phones.' }
+        v3: { file: 'index.html', about: 'A lit 3D scene: the paper is wound onto the rods and the rolls get thinner as it opens; the ink appears top to bottom. Falls back to v1 on older phones.' }
       };
       const view = document.getElementById('view');
       const stage = document.getElementById('stage');

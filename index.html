@@ -6,6 +6,31 @@
   <title>Antique Parchment Scroll</title>
   <meta name="claude:search" content="An animated antique parchment scroll that unrolls in 3D between two bronze-capped rods, then inks in a custom message line by line. Visitors can edit the heading, message and signature, replay the unrolling, and share it on WhatsApp or by link. Candlelit dark background with floating embers; falls back to a 2D animation on older phones." />
 
+  <!-- Start the 3D library download straight away (only where the 3D version
+       may run), so it loads alongside the fonts instead of after them. -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <script>
+    (function () {
+      var f = location.search + location.hash;
+      var root = document.documentElement;
+      if (/[?&#]2d\b/.test(f)) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (navigator.deviceMemory && navigator.deviceMemory < 3) return;
+      if ((navigator.hardwareConcurrency || 4) < 4) return;
+      root.className += ' loading3d';
+      window.__threeLib = new Promise(function (resolve, reject) {
+        var sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        sc.async = true;
+        sc.crossOrigin = 'anonymous';
+        sc.onload = resolve;
+        sc.onerror = reject;
+        document.head.appendChild(sc);
+      });
+      window.__threeLib.catch(function () {});
+    })();
+  </script>
+
   <!-- Antique & Calligraphy Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -658,6 +683,42 @@
       touch-action: pan-y;
     }
 
+    /* Round loader, shown while the 3D scene is getting ready */
+    .loader {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 30;
+      width: 64px;
+      height: 64px;
+      margin: -32px 0 0 -32px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+    }
+    .loading3d .loader {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.4s ease 0.15s, visibility 0s;
+    }
+    .loader::before,
+    .loader::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+    }
+    .loader::before { border: 3px solid rgba(214, 168, 90, 0.18); }
+    .loader::after {
+      border: 3px solid transparent;
+      border-top-color: #e3c185;
+      border-right-color: rgba(227, 193, 133, 0.55);
+      animation: loader-spin 0.9s linear infinite;
+      filter: drop-shadow(0 0 6px rgba(227, 176, 98, 0.55));
+    }
+    @keyframes loader-spin { to { transform: rotate(360deg); } }
+
     .mode-badge {
       position: fixed;
       left: 10px;
@@ -676,6 +737,7 @@
 <body>
   <div class="candle-glow" aria-hidden="true"></div>
   <div class="embers-layer" id="embersLayer" aria-hidden="true"></div>
+  <div class="loader" role="status" aria-label="Loading"></div>
 
   <!-- Shared SVG definitions -->
   <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
@@ -775,7 +837,7 @@
           <svg class="side-filigree right" aria-hidden="true"><use href="#side-filigree-svg" /></svg>
 
           <article class="scroll-content" id="scrollContent">
-            <h1 class="scroll-title ink-item" id="displayTitle">Royal Proclamation</h1>
+            <h1 class="scroll-title ink-item" id="displayTitle">Lorem Ipsum</h1>
 
             <svg class="scroll-divider ink-item" viewBox="0 0 180 20" aria-hidden="true">
               <g fill="none" stroke="#5c3d22" stroke-width="1.3" stroke-linecap="round">
@@ -790,7 +852,7 @@
             <div class="scroll-body" id="displayBody"></div>
 
             <div class="scroll-signature-wrap ink-item" id="displaySignatureWrap">
-              <div class="scroll-signature" id="displaySignature">The Keeper of Chronicles</div>
+              <div class="scroll-signature" id="displaySignature">Dolor Sit Amet</div>
               <svg class="wax-seal" viewBox="0 0 64 64" aria-hidden="true">
                 <defs>
                   <radialGradient id="waxGrad" cx="38%" cy="32%" r="68%">
@@ -931,13 +993,13 @@
       var toast = $('toast');
 
       var scrollData = {
-        title: 'Royal Proclamation',
+        title: 'Lorem Ipsum',
         body: [
-          'Hear ye, traveler of distant lands, for this ancient parchment unfurls from its seal to greet you with timeless tidings.',
-          'May wisdom guide your quill, may courage light your path through shadowed nights, and may every chapter you inscribe endure across the ages.',
-          'Keep this scroll as a token of honor and wonder.'
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat, duis aute irure dolor in reprehenderit.',
+          'Excepteur sint occaecat cupidatat non proident.'
         ].join('\n\n'),
-        signature: 'The Keeper of Chronicles'
+        signature: 'Dolor Sit Amet'
       };
 
       var Core = window.ScrollCore = {
@@ -1271,9 +1333,10 @@
         measure();
         render();
         wrapper.classList.add('ready');
+        document.documentElement.classList.remove('loading3d');
         Core.ready = true;
         Core.emit('ready');
-        later(openScroll, 600);
+        later(openScroll, 350);
       });
     })();
   </script>
@@ -1341,7 +1404,7 @@
       });
 
       var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-      var libReady = new Promise(function (resolve, reject) {
+      var libReady = window.__threeLib || new Promise(function (resolve, reject) {
         var sc = document.createElement('script');
         sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
         sc.onload = resolve;
@@ -1923,10 +1986,14 @@
         }
 
         var viewW = 0, viewH = 0;
+        var yawK = 1;   // less sideways turn on narrow screens, so the knobs stay on screen
         function frameCamera() {
           var vw = window.innerWidth, vh = window.innerHeight;
           if (vw !== viewW || vh !== viewH) {
             viewW = vw; viewH = vh;
+            yawK = Math.min(1, Math.max(0.45, (vw - 100) / 660));
+            var fit = Math.min(1, Math.max(0.92, 0.92 + (vw - 400) / 2500));   // room for the tilt on phones
+            group.scale.set(fit, fit, fit);
             renderer.setSize(vw, vh, false);
           }
           var rect = Core.stage.getBoundingClientRect();
@@ -1947,7 +2014,7 @@
         });
 
         /* ----- tilt ----- */
-        var BASE = 4;
+        var BASE = 9;
         var tilt = { p: BASE, y: 0, tp: BASE, ty: 0, mode: '' };
         var LABELS = { sway: 'idle sway', gyro: 'phone motion', mouse: 'mouse', drag: 'drag sideways' };
         var lastInput = 0, drag = null;
@@ -1962,8 +2029,8 @@
           if (e.beta == null) return;
           if (beta0 === null) beta0 = e.beta;
           beta0 += (e.beta - beta0) * 0.015;
-          tilt.tp = BASE + clamp((e.beta - beta0) * 0.6, -12, 12);
-          tilt.ty = clamp((e.gamma || 0) * 0.5, -15, 15);
+          tilt.tp = BASE + clamp((e.beta - beta0) * 1.1, -22, 22);
+          tilt.ty = clamp((e.gamma || 0) * 0.9, -30, 30);
           lastInput = performance.now();
           setMode('gyro');
         });
@@ -1977,8 +2044,8 @@
         if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
           window.addEventListener('mousemove', function (e) {
             if (tilt.mode === 'gyro') return;
-            tilt.tp = BASE - (e.clientY / window.innerHeight - 0.5) * 10;
-            tilt.ty = (e.clientX / window.innerWidth - 0.5) * 18;
+            tilt.tp = BASE - (e.clientY / window.innerHeight - 0.5) * 24;
+            tilt.ty = (e.clientX / window.innerWidth - 0.5) * 44;
             lastInput = performance.now();
             setMode('mouse');
           });
@@ -1989,7 +2056,7 @@
         });
         Core.stage.addEventListener('pointermove', function (e) {
           if (!drag) return;
-          tilt.ty = clamp(drag.y0 + (e.clientX - drag.x) * 0.12, -20, 20);
+          tilt.ty = clamp(drag.y0 + (e.clientX - drag.x) * 0.22, -35, 35);
           tilt.tp = BASE;
           lastInput = performance.now();
           setMode('drag');
@@ -2004,13 +2071,13 @@
           if (!running) return;
           if (tilt.mode !== 'sway' && now - lastInput > 2500 && !drag) setMode('sway');
           if (tilt.mode === 'sway') {
-            tilt.tp = BASE + Math.sin(now / 1000 * 0.5) * 1.5;
-            tilt.ty = Math.sin(now / 1000 * 0.33) * 4.5;
+            tilt.tp = BASE + Math.sin(now / 1000 * 0.5) * 3.5;
+            tilt.ty = Math.sin(now / 1000 * 0.33) * 10;
           }
           tilt.p += (tilt.tp - tilt.p) * 0.07;
           tilt.y += (tilt.ty - tilt.y) * 0.07;
           group.rotation.x = -tilt.p * DEG;
-          group.rotation.y = tilt.y * DEG;
+          group.rotation.y = tilt.y * yawK * DEG;
 
           var fl = 1 + 0.04 * Math.sin(now * 0.0031) + 0.025 * Math.sin(now * 0.0117);   // candle flicker
           key.intensity = 1.25 * fl;
