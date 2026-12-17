@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wedding Invitation · Bhavesh &amp; Sandhya</title>
+  <meta name="description" content="Bhavesh &amp; Sandhya's wedding: Monday, 15 February 2027, 4:30 PM, Banoti, Tal. Mhasla, Dist. Raigad." />
+  <meta name="theme-color" content="#070504" />
+
+  <!-- Link preview (WhatsApp, Facebook, Telegram...). The image must be a full
+       web address: change https://volkan4513.github.io/invitation/ below if the page is hosted elsewhere. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Wedding Invitation" />
+  <meta property="og:title" content="Bhavesh &amp; Sandhya · Wedding Invitation" />
+  <meta property="og:description" content="Monday, 15 February 2027 · 4:30 PM · Banoti, Tal. Mhasla, Dist. Raigad. Tap to open your invitation." />
+  <meta property="og:url" content="https://volkan4513.github.io/invitation/" />
+  <meta property="og:image" content="https://volkan4513.github.io/invitation/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://volkan4513.github.io/invitation/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Wedding invitation of Bhavesh and Sandhya" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="claude:search" content="An animated antique parchment scroll that unrolls in 3D between two bronze-capped rods, then inks in a message line by line. Tap to unroll it, double tap to roll it up; it tilts with the phone. Candlelit dark background with floating embers; falls back to a 2D animation on older phones." />
 
   <!-- Start the 3D library download straight away (only where the 3D version
@@ -35,7 +52,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Kalam&family=Martel:wght@600;700&family=Rozha+One&display=swap"
     rel="stylesheet"
   />
 
@@ -537,12 +554,94 @@
       letter-spacing: 0.06em;
       line-height: 1.5;
     }
+    .scroll-body p.inv-place {
+      font-size: clamp(0.86rem, 1.9vw, 1rem);
+      letter-spacing: 0.06em;
+      line-height: 1.45;
+      margin-bottom: 0.1rem;
+    }
+
+    /* Ganesh and the blessing, above the title */
+    .scroll-top { margin-bottom: 0.3rem; }
+    .scroll-top p.inv-blessing { margin-bottom: 0.35rem; }
+    .inv-ganesh svg {
+      display: block;
+      width: clamp(48px, 9vw, 62px);
+      height: auto;
+      aspect-ratio: 100 / 90;
+      margin: 0 auto 0.15rem;
+    }
+
+    /* Page 2: ceremonies and families */
+    .scroll-body p.inv-event {
+      font-size: clamp(1rem, 2.3vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+      margin-bottom: 0.6rem;
+    }
+    .scroll-body p.inv-kin {
+      font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+      font-weight: 400;
+      font-size: clamp(1.75rem, 4.2vw, 2.1rem);
+      line-height: 1.15;
+      color: #8e1b16;
+      margin-bottom: 0.1rem;
+    }
+    .scroll-body p.inv-family {
+      font-size: clamp(0.94rem, 2vw, 1.06rem);
+      line-height: 1.45;
+      margin-bottom: 0.75rem;
+    }
 
     @media (max-width: 600px) {
       .scroll-body p.inv-lead { font-size: 0.84rem; letter-spacing: 0.05em; }
       .scroll-body .inv-banner p.inv-names { font-size: 2rem; }
       .scroll-body p.inv-date { font-size: 1.12rem; letter-spacing: 0.04em; }
       .scroll-body p.inv-venue { letter-spacing: 0.03em; }
+      .scroll-body p.inv-place { font-size: 0.8rem; letter-spacing: 0.02em; }
+      .scroll-body p.inv-event { font-size: 0.98rem; letter-spacing: 0.03em; }
+      .scroll-body p.inv-family { font-size: 0.9rem; }
+      .scroll-body p.inv-kin { font-size: 1.5rem; }
+    }
+
+    /* Marathi: Devanagari fonts, and no letter spacing (it breaks the joined letters) */
+    html[lang="mr"] .scroll-title {
+      font-family: 'Rozha One', 'Martel', serif;
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: clamp(1.75rem, 4.6vw, 2.4rem);
+      line-height: 1.35;
+    }
+    html[lang="mr"] .scroll-body { font-family: 'Martel', 'Cormorant Garamond', serif; }
+    html[lang="mr"] .scroll-body p { letter-spacing: 0 !important; }
+    html[lang="mr"] .scroll-body p.inv-blessing { font-size: clamp(0.82rem, 1.8vw, 0.95rem); }
+    html[lang="mr"] .scroll-body p.inv-lead { font-size: clamp(0.95rem, 2.1vw, 1.1rem); }
+    html[lang="mr"] .scroll-body p.inv-names,
+    html[lang="mr"] .scroll-body p.inv-kin {
+      font-family: 'Rozha One', 'Martel', serif;
+      line-height: 1.45;
+    }
+    html[lang="mr"] .scroll-body p.inv-names { font-size: clamp(2.1rem, 5.4vw, 2.7rem); }
+    html[lang="mr"] .scroll-body p.inv-kin { font-size: clamp(1.45rem, 3.6vw, 1.75rem); }
+    html[lang="mr"] .scroll-body p.inv-date { font-size: clamp(1.1rem, 2.6vw, 1.3rem); }
+    html[lang="mr"] .scroll-body p.inv-time,
+    html[lang="mr"] .scroll-body p.inv-venue,
+    html[lang="mr"] .scroll-body p.inv-event { font-size: clamp(0.95rem, 2.1vw, 1.08rem); line-height: 1.6; }
+    html[lang="mr"] .scroll-body p.inv-family { font-size: clamp(0.86rem, 1.9vw, 0.98rem); line-height: 1.6; }
+    html[lang="mr"] .scroll-body p.inv-label { font-size: clamp(0.88rem, 1.9vw, 1rem); }
+    html[lang="mr"] .scroll-body p.inv-place { font-size: clamp(0.9rem, 2vw, 1.02rem); line-height: 1.6; }
+    html[lang="mr"] .scroll-signature {
+      font-family: 'Kalam', 'Martel', cursive;
+      font-size: clamp(1.35rem, 3.4vw, 1.75rem);
+      line-height: 1.5;
+    }
+    @media (max-width: 600px) {
+      html[lang="mr"] .scroll-body .inv-banner p.inv-names { font-size: 1.95rem; }
+      html[lang="mr"] .scroll-body p.inv-family { font-size: 0.84rem; }
+      html[lang="mr"] .scroll-body p.inv-event { font-size: 0.86rem; }
+      html[lang="mr"] .scroll-body p.inv-place { font-size: 0.84rem; }
+      html[lang="mr"] .scroll-body p.inv-kin { font-size: 1.4rem; }
     }
 
     .scroll-signature-wrap {
@@ -653,6 +752,163 @@
     }
     @keyframes loader-spin { to { transform: rotate(360deg); } }
 
+    /* ================= CONTROLS (outside the scroll) ================= */
+    .ui-bar {
+      position: relative;
+      z-index: 40;
+      width: 100%;
+      max-width: 780px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.8s ease 0.3s;
+    }
+    .ui-ready .ui-bar { opacity: 1; }
+    .ui-bottom { justify-content: center; padding-top: 6px; }
+
+    .ui-btn {
+      -webkit-appearance: none;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      font: 600 15px/1 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.04em;
+      color: #f0dfbf;
+      text-decoration: none;
+      white-space: nowrap;
+      background: rgba(24, 16, 9, 0.66);
+      border: 1px solid rgba(214, 170, 96, 0.5);
+      border-radius: 999px;
+      padding: 8px 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .ui-btn:hover,
+    .ui-btn:focus-visible { background: rgba(62, 40, 18, 0.8); border-color: rgba(232, 190, 116, 0.85); outline: none; }
+    .ui-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    html[lang="mr"] .ui-btn { font-family: 'Martel', 'Cormorant Garamond', serif; font-size: 13px; letter-spacing: 0; }
+
+    .music-btn { width: 38px; padding: 0; }
+    .music-btn .icon-off { display: none; }
+    .music-btn[aria-pressed="false"] .icon-on { display: none; }
+    .music-btn[aria-pressed="false"] .icon-off { display: block; }
+    .music-btn[aria-pressed="true"] { border-color: rgba(232, 190, 116, 0.85); box-shadow: 0 0 12px rgba(227, 176, 98, 0.35); }
+
+    .lang-switch {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(24, 16, 9, 0.66);
+      border: 1px solid rgba(214, 170, 96, 0.5);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .lang-switch button {
+      -webkit-appearance: none;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #d9c39d;
+      font: 600 14px/1 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.06em;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button[data-lang="mr"] { font-family: 'Martel', serif; font-size: 12.5px; letter-spacing: 0; padding-top: 7px; padding-bottom: 9px; }
+    .lang-switch button[aria-pressed="true"] { background: linear-gradient(#e6c58b, #b98a4b); color: #2a1708; }
+    .lang-switch button:focus-visible { outline: 1px solid #e3c185; }
+
+    .countdown {
+      flex: 1;
+      text-align: center;
+      font: italic 500 14px/1.25 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.05em;
+      color: rgba(234, 215, 183, 0.6);
+    }
+    html[lang="mr"] .countdown { font: 400 12px/1.5 'Martel', serif; letter-spacing: 0; }
+
+    @media (max-width: 600px) {
+      body { padding: 0.6rem 0.6rem 0.75rem; }
+      .ui-btn { font-size: 14px; padding: 8px 13px; }
+      .countdown { font-size: 12.5px; }
+      html[lang="mr"] .countdown { font-size: 11px; }
+    }
+
+    /* "Tap to open" under the rolled scroll, while it waits for the first tap */
+    .tap-hint {
+      position: fixed;
+      left: 50%;
+      top: calc(50% + 74px);
+      transform: translateX(-50%);
+      z-index: 35;
+      pointer-events: none;
+      text-align: center;
+      white-space: nowrap;
+      color: #ecd9b4;
+      font: italic 600 19px/1.2 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.1em;
+      text-shadow: 0 0 12px rgba(227, 176, 98, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+    }
+    .tap-hint small {
+      display: block;
+      margin-top: 5px;
+      font: 400 13px/1.4 'Martel', serif;
+      letter-spacing: 0;
+      opacity: 0.8;
+    }
+    .tap-hint.show {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.8s ease 0.3s, visibility 0s;
+      animation: hintPulse 2.6s ease-in-out 1.1s infinite;
+    }
+    @keyframes hintPulse { 50% { opacity: 0.45; } }
+
+    /* ================= FALLING PETALS ================= */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+    .petals-layer.on { opacity: 1; }
+    .petal {
+      position: absolute;
+      top: -40px;
+      animation: petalFall linear infinite;
+      will-change: transform;
+    }
+    .petal i {
+      display: block;
+      background: center / contain no-repeat;
+      animation: petalSway ease-in-out infinite alternate;
+    }
+    @keyframes petalFall {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(var(--dx, 30px), calc(100vh + 80px), 0); }
+    }
+    @keyframes petalSway {
+      from { transform: translateX(-12px) rotate(-30deg) scaleX(1); }
+      to   { transform: translateX(12px) rotate(45deg) scaleX(0.55); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .petals-layer { display: none; }
+    }
+
     .mode-badge {
       position: fixed;
       left: 10px;
@@ -672,6 +928,20 @@
   <div class="candle-glow" aria-hidden="true"></div>
   <div class="embers-layer" id="embersLayer" aria-hidden="true"></div>
   <div class="loader" role="status" aria-label="Loading"></div>
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+  <div class="tap-hint" id="tapHint" aria-hidden="true">Tap to open<small lang="mr">उघडण्यासाठी स्पर्श करा</small></div>
+
+  <header class="ui-bar ui-top" id="topBar">
+    <button class="ui-btn music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Music">
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="17.5" cy="16" r="2.5" /></svg>
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="17.5" cy="16" r="2.5" /><path d="M3 3l18 18" /></svg>
+    </button>
+    <div class="countdown" id="countdown" aria-live="off"></div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="mr" aria-pressed="false" lang="mr">मराठी</button>
+    </div>
+  </header>
 
   <!-- Shared SVG definitions -->
   <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
@@ -684,6 +954,27 @@
         <stop offset="82%" stop-color="#5a391b" />
         <stop offset="100%" stop-color="#2e1b0b" />
       </linearGradient>
+
+      <symbol id="ganesh-svg" viewBox="0 0 100 90">
+        <g fill="none" stroke="#9a3412" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M38,29 C39,21 44,15 50,10 C56,15 61,21 62,29 Z" fill="#9a3412" fill-opacity="0.16" />
+          <path d="M43,24 C47,22.5 53,22.5 57,24" stroke-width="1.5" />
+          <path d="M46.5,17.5 C48.8,16.8 51.2,16.8 53.5,17.5" stroke-width="1.3" />
+          <rect x="35" y="29" width="30" height="4.5" rx="2" fill="#9a3412" fill-opacity="0.3" />
+          <circle cx="50" cy="7" r="2.1" fill="#9a3412" stroke="none" />
+          <path d="M38,37 C30,30 18,31 15,40 C12,49 18,60 28,62 C33,63 37,60 39,56" />
+          <path d="M62,37 C70,30 82,31 85,40 C88,49 82,60 72,62 C67,63 63,60 61,56" />
+          <path d="M33,41 C26,40 22,45 24,51" stroke-width="1.5" />
+          <path d="M67,41 C74,40 78,45 76,51" stroke-width="1.5" />
+          <path d="M38.5,34 C37.5,42 39,48 43,52" />
+          <path d="M61.5,34 C62.5,42 61,48 57,52" />
+          <path d="M50,35.5 C51.6,37.5 51.6,39.5 50,41 C48.4,39.5 48.4,37.5 50,35.5 Z" fill="#9a3412" stroke-width="1" />
+          <path d="M41.5,44 C43.3,42.6 45.2,42.6 47,44" stroke-width="1.8" />
+          <path d="M53,44 C54.8,42.6 56.7,42.6 58.5,44" stroke-width="1.8" />
+          <path d="M45,48 C44,59 45,70 50.5,77 C56,84 66,84.5 69,77.5 C71,72.5 67.5,67.5 62.5,69.5 C65.5,70.5 66.2,74 64.2,76.8 C61.2,80.4 55.6,78.8 53.6,74 C50.8,67.5 55.5,59 55.5,48" fill="#9a3412" fill-opacity="0.16" />
+          <path d="M42.6,55.5 C40.2,57.5 38.8,60 38.6,62.8" stroke-width="2" />
+        </g>
+      </symbol>
 
       <symbol id="finial-svg" viewBox="0 0 72 76">
         <path d="M4,38 C4,34 10,31 18,30 L18,46 C10,45 4,42 4,38 Z" fill="url(#finialGrad)" stroke="#2c1a0a" stroke-width="1" />
@@ -840,6 +1131,7 @@
           <svg class="side-filigree ornament lower right" aria-hidden="true"><use href="#side-ornament-svg" /></svg>
 
           <article class="scroll-content" id="scrollContent">
+            <div class="scroll-body scroll-top" id="displayTop"></div>
             <h1 class="scroll-title ink-item" id="displayTitle">Wedding Ceremony</h1>
 
             <svg class="scroll-divider ink-item" viewBox="0 0 220.6 20.95" aria-hidden="true"><use href="#div-scroll-svg" /></svg>
@@ -888,6 +1180,14 @@
 
   </div>
 
+  <footer class="ui-bar ui-bottom" id="bottomBar">
+    <a class="ui-btn" id="mapsBtn" href="https://maps.app.goo.gl/ALquMVCd5DJd53fm9" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+      <span id="mapsLabel">Directions</span>
+    </a>
+    <button class="ui-btn" id="pageBtn" type="button"></button>
+  </footer>
+
 
   <script>
     /* ===================================================================
@@ -916,6 +1216,7 @@
       var finialsTop = rollerTop.querySelectorAll('.finial-spin-overlay');
       var finialsBottom = rollerBottom.querySelectorAll('.finial-spin-overlay');
 
+      var displayTop = $('displayTop');
       var displayTitle = $('displayTitle');
       var displayBody = $('displayBody');
       var displaySignature = $('displaySignature');
@@ -923,23 +1224,91 @@
       var embersLayer = $('embersLayer');
 
 
-      // body: plain text (paragraphs split by a blank line) or a list of
-      // [style, text] lines, each style an .inv-* class in the CSS above.
-      var scrollData = {
-        title: 'Wedding Ceremony',
-        body: [
-          ['blessing', '|| Shree Ganeshay Namah ||'],
-          ['lead', 'WE JOYFULLY INVITE YOU TO\nTHE WEDDING CELEBRATION OF'],
-          ['names', 'Bhavesh & Sandhya'],
-          ['date', 'MONDAY, 15\u00a0FEBRUARY\u00a02027'],
-          ['time', '4:30 PM ONWARDS'],
-          ['orn', 'arrows'],
-          ['label', ':: VENUE ::'],
-          ['venue', 'BANOTI, TALUKA MHASLA\nDISTRICT RAIGAD'],
-          ['orn', 'leaves']
+      // Two pages in each language. top: lines above the title; body: plain
+      // text (paragraphs split by a blank line) or a list of [style, text]
+      // lines, each style an .inv-* class in the CSS above ('orn' draws a
+      // divider, 'ganesh' the Ganesh symbol).
+      var CONTENT = {
+        en: [
+          {
+            top: [['ganesh'], ['blessing', '|| Shree Ganeshay Namah ||']],
+            title: 'Wedding Ceremony',
+            body: [
+              ['lead', 'WE JOYFULLY INVITE YOU TO\nTHE WEDDING CELEBRATION OF'],
+              ['names', 'Bhavesh & Sandhya'],
+              ['date', 'MONDAY, 15 FEBRUARY 2027'],
+              ['time', '4:30 PM'],
+              ['orn', 'arrows'],
+              ['label', ':: VENUE ::'],
+              ['place', 'Residence of Shri. Mahadev R. Ganekar'],
+              ['venue', 'BANOTI, TALUKA MHASLA\nDISTRICT RAIGAD'],
+              ['orn', 'leaves']
+            ],
+            signature: 'With Love & Blessings'
+          },
+          {
+            title: 'Ceremonies',
+            body: [
+              ['label', ':: ENGAGEMENT ::'],
+              ['event', 'FRIDAY, 12 FEB 2027 · 4:00 PM'],
+              ['label', ':: HALDI ::'],
+              ['event', 'SUNDAY, 14 FEB 2027 · 8:00 AM'],
+              ['label', ':: WEDDING ::'],
+              ['event', 'MONDAY, 15 FEB 2027 · 4:30 PM'],
+              ['orn', 'leaves'],
+              ['kin', 'Chi. Bhavesh'],
+              ['family', 'Son of Shri. Vitthal Malji Chalke\nWaral, Post Mendadi,\nTal. Mhasla, Dist. Raigad'],
+              ['kin', 'Chi. Sau. Kan. Sandhya'],
+              ['family', 'Daughter of Shri. Mahadev Ramji Ganekar\nBanoti, Tal. Mhasla, Dist. Raigad'],
+              ['orn', 'arrows'],
+              ['label', ':: INVITED BY ::'],
+              ['family', 'Ku. Vidhan Vitthal Chalke · 8424940507\n& the entire Chalke family']
+            ],
+            signature: ''
+          }
         ],
-        signature: 'With Love & Blessings'
+        mr: [
+          {
+            top: [['ganesh'], ['blessing', '॥ श्री गणेशाय नमः ॥']],
+            title: 'शुभविवाह सोहळा',
+            body: [
+              ['lead', 'सस्नेह निमंत्रण'],
+              ['names', 'भावेश & संध्या'],
+              ['date', 'सोमवार, दि. १५/०२/२०२७'],
+              ['time', 'सायंकाळी ४.३० वा.'],
+              ['orn', 'arrows'],
+              ['label', ':: विवाहस्थळ ::'],
+              ['place', 'श्री. महादेव रा. गाणेकर यांच्या निवासस्थानी'],
+              ['venue', 'मु. बनोटी, ता. म्हसळा,\nजि. रायगड.'],
+              ['orn', 'leaves']
+            ],
+            signature: 'उपस्थित रहावे ही विनंती'
+          },
+          {
+            title: 'समारंभ',
+            body: [
+              ['label', ':: साखरपुडा समारंभ ::'],
+              ['event', 'शुक्रवार, दि. १२/०२/२०२७, सायं. ०४ वा.'],
+              ['label', ':: हळदी समारंभ ::'],
+              ['event', 'रविवार, दि. १४/०२/२०२७, सकाळी ०८ वा.'],
+              ['label', ':: शुभविवाह ::'],
+              ['event', 'सोमवार, दि. १५/०२/२०२७, सायं. ४.३० वा.'],
+              ['orn', 'leaves'],
+              ['kin', 'चि. भावेश'],
+              ['family', 'श्री. विठ्ठल मालजी चाळके यांचा सुपुत्र\nमु. वारळ, पो. मेंदडी,\nता. म्हसळा, जि. रायगड.'],
+              ['kin', 'चि.सौ.कां. संध्या'],
+              ['family', 'श्री. महादेव रामजी गाणेकर यांची सुकन्या\nमु. बनोटी, ता. म्हसळा, जि. रायगड.'],
+              ['orn', 'arrows'],
+              ['label', ':: निमंत्रक ::'],
+              ['family', 'कु. विधान विठ्ठल चाळके - ८४२४९४०५०७\nआणि समस्त चाळके परिवार']
+            ],
+            signature: ''
+          }
+        ]
       };
+      var LANG = /[?&]lang=mr\b/.test(window.location.search) ? 'mr' : 'en';
+      var PAGE = 0;
+      var scrollData = CONTENT.en[0];   // the ?t=&m=&s= link text changes this page
 
       var Core = window.ScrollCore = {
         t: 0,          // timeline 0..1
@@ -950,7 +1319,9 @@
         H: 0,          // parchment height (px)
         D: 0,          // roller barrel diameter (px)
         isOpen: false,
-        data: scrollData,
+        data: CONTENT,
+        lang: LANG,
+        page: PAGE,
         stage: stage,
         sheet: sheet,
         reduceMotion: reduceMQ,
@@ -1012,18 +1383,29 @@
         return svg;
       }
 
-      function renderScrollText() {
-        displayTitle.textContent = scrollData.title;
-        displayBody.innerHTML = '';
-        var lines = Array.isArray(scrollData.body) ? scrollData.body :
-          scrollData.body.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean)
+      // The Ganesh symbol, drawn from its <symbol> like the dividers.
+      function ganeshMark() {
+        var NS = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 100 90');
+        svg.setAttribute('aria-hidden', 'true');
+        var use = document.createElementNS(NS, 'use');
+        use.setAttribute('href', '#ganesh-svg');
+        svg.appendChild(use);
+        return svg;
+      }
+
+      function fillLines(container, body) {
+        container.innerHTML = '';
+        var lines = Array.isArray(body) ? body :
+          body.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean)
             .map(function (text) { return ['', text]; });
         lines.forEach(function (line) {
-          if (line[0] === 'orn') {
+          if (line[0] === 'orn' || line[0] === 'ganesh') {
             var orn = document.createElement('div');
-            orn.className = 'inv-orn ' + line[1] + ' ink-item';
-            orn.appendChild(divider(line[1]));
-            displayBody.appendChild(orn);
+            orn.className = (line[0] === 'ganesh' ? 'inv-ganesh' : 'inv-orn ' + line[1]) + ' ink-item';
+            orn.appendChild(line[0] === 'ganesh' ? ganeshMark() : divider(line[1]));
+            container.appendChild(orn);
             return;
           }
           var p = document.createElement('p');
@@ -1031,7 +1413,7 @@
           p.textContent = line[1];
           if (line[0] !== 'names') {
             p.classList.add('ink-item');
-            displayBody.appendChild(p);
+            container.appendChild(p);
             return;
           }
           // The names sit between two zigzag dividers, revealed as one piece.
@@ -1040,15 +1422,79 @@
           banner.appendChild(divider('zigzag'));
           banner.appendChild(p);
           banner.appendChild(divider('zigzag'));
-          displayBody.appendChild(banner);
+          container.appendChild(banner);
         });
-        displaySignature.textContent = scrollData.signature;
-        displaySignatureWrap.style.display = scrollData.signature.trim() ? 'flex' : 'none';
+      }
+
+      function fillPage(pg) {
+        var top = pg.top || [];
+        fillLines(displayTop, top);
+        displayTop.style.display = top.length ? '' : 'none';
+        displayTitle.textContent = pg.title;
+        fillLines(displayBody, pg.body);
+        var sig = pg.signature || '';
+        displaySignature.textContent = sig;
+        displaySignatureWrap.style.display = sig.trim() ? 'flex' : 'none';
+      }
+
+      function renderScrollText() {
+        document.documentElement.lang = LANG;
+        Core.lang = LANG;
+        Core.page = PAGE;
+        // Both pages get the height of the taller one, so the scroll keeps its size.
+        var pages = CONTENT[LANG];
+        sheet.style.minHeight = '';
+        var tallest = 0;
+        pages.forEach(function (pg) {
+          fillPage(pg);
+          tallest = Math.max(tallest, sheet.offsetHeight);
+        });
+        sheet.style.minHeight = tallest + 'px';
+        fillPage(pages[PAGE]);
         hideText();
         measure();
         render();
         Core.emit('content');
       }
+
+      /* ---------- switching page or language: the ink fades, then the new text inks in ---------- */
+      var mrFonts = null;
+      function marathiFonts() {
+        if (!mrFonts) {
+          var load = document.fonts && document.fonts.load ? Promise.all(
+            ['600 16px Martel', '700 16px Martel', '400 16px "Rozha One"', '400 16px Kalam'].map(function (f) {
+              return document.fonts.load(f, 'अ॥.,:-/&');
+            })) : Promise.resolve();
+          mrFonts = Promise.race([load.catch(function () {}), new Promise(function (r) { setTimeout(r, 4000); })]);
+        }
+        return mrFonts;
+      }
+      Core.marathiFonts = marathiFonts;
+
+      var showId = 0;
+      Core.show = function (lang, page) {
+        if (lang === LANG && page === PAGE) return;
+        var id = ++showId;
+        var wasShowing = Core.isOpen && Core.t === 1 && anyRevealed();
+        if (wasShowing) {
+          clearTimers();
+          hideText();
+          Core.emit('inkout');
+        }
+        Promise.all([
+          lang === 'mr' ? marathiFonts() : null,
+          new Promise(function (r) { setTimeout(r, wasShowing && !reduceMQ.matches ? 380 : 0); })
+        ]).then(function () {
+          if (id !== showId) return;
+          LANG = lang;
+          PAGE = page;
+          renderScrollText();
+          if (Core.isOpen && Core.t === 1) {
+            revealText();
+            Core.emit('inkin');
+          }
+        });
+      };
 
       function inkItems() {
         return Array.prototype.filter.call(sheet.querySelectorAll('.ink-item'), function (el) {
@@ -1196,6 +1642,7 @@
       });
       document.addEventListener('keydown', function (e) {
         if (!Core.ready || e.repeat) return;
+        if (e.target.closest && e.target.closest('button, a')) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           if (Core.isOpen) closeScroll(); else openScroll();
@@ -1204,14 +1651,15 @@
 
       /* ---------- scale the scroll to the window (the page does not scroll) ----------
          The scroll is laid out at its natural size, then scaled up or down so it
-         fills about 94% of the window's height (or 96% of its width, if that is
-         smaller). The 3D version reads Core.fit and draws at the same scale. */
+         fills the height left between the control bars (or 96% of the window's
+         width, if that is smaller). The 3D version reads Core.fit and draws at the same scale. */
       Core.fit = 1;
       Core.refit = function () { measure(); fitStage(); };
       function fitStage() {
         var w = stage.offsetWidth, h = stage.offsetHeight;
         if (!w || !h) return;
-        var fit = Math.min(window.innerWidth * 0.96 / w, window.innerHeight * 0.94 / h);
+        var room = wrapper.clientHeight || window.innerHeight * 0.94;   // between the control bars
+        var fit = Math.min(window.innerWidth * 0.96 / w, room * 0.98 / h);
         fit = Math.max(0.3, Math.min(2.5, fit));
         if (Math.abs(fit - Core.fit) < 0.001) return;
         Core.fit = fit;
@@ -1237,17 +1685,379 @@
       // paper height changes after the fact and text gets clipped.
       var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
       Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 3000); })]).then(function () {
+        return LANG === 'mr' ? marathiFonts() : null;
+      }).then(function () {
+        renderScrollText();      // again, now the fonts are in, so both pages measure right
         return Core.beforeStart; // an add-on (e.g. the WebGL version) can hold the start until it is ready
       }).then(function () {
         measure();
         fitStage();
         render();
         wrapper.classList.add('ready');
+        document.body.classList.add('ui-ready');
         document.documentElement.classList.remove('loading3d');
         Core.ready = true;
         Core.emit('ready');
-        later(openScroll, 350);
+        // Where the browser blocks sound until a tap, the scroll waits for that
+        // tap (it unrolls it and starts the music); elsewhere it opens on its own.
+        if (Core.waitForTap && Core.waitForTap()) Core.emit('waiting');
+        else later(openScroll, 350);
+        later(marathiFonts, 2500);   // so switching to Marathi is instant
       });
+    })();
+  </script>
+  <script>
+    /* ===================================================================
+       CONTROLS, COUNTDOWN, PETALS, MUSIC
+       The buttons sit outside the scroll. Music starts with the guest's
+       first tap (phones allow sound only after a tap) and can be turned off.
+       The song is music.mp3 next to this page (a flute cover of "Mann Udhan
+       Varyache"), looped seamlessly; without it a soft raag Bhupali tune plays.
+       =================================================================== */
+    (function () {
+      var Core = window.ScrollCore;
+      if (!Core) return;
+      function $(id) { return document.getElementById(id); }
+      var reduce = Core.reduceMotion.matches;
+
+      var TEXT = {
+        en: { next: 'Next page ›', prev: '‹ Previous page', maps: 'Directions', music: 'Music' },
+        mr: { next: 'पुढील पान ›', prev: '‹ मागील पान', maps: 'नकाशा', music: 'संगीत' }
+      };
+
+      // Taps on the controls must not roll the scroll up or down.
+      ['topBar', 'bottomBar'].forEach(function (id) {
+        $(id).addEventListener('click', function (e) { e.stopPropagation(); });
+      });
+
+      /* ---------- language + page ---------- */
+      var langBtns = document.querySelectorAll('.lang-switch button');
+      Array.prototype.forEach.call(langBtns, function (b) {
+        b.addEventListener('click', function () { Core.show(b.getAttribute('data-lang'), Core.page); });
+      });
+      $('pageBtn').addEventListener('click', function () { Core.show(Core.lang, Core.page ? 0 : 1); });
+
+      function labels() {
+        var t = TEXT[Core.lang];
+        Array.prototype.forEach.call(langBtns, function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-lang') === Core.lang ? 'true' : 'false');
+        });
+        $('pageBtn').textContent = Core.page ? t.prev : t.next;
+        $('mapsLabel').textContent = t.maps;
+        $('musicBtn').setAttribute('aria-label', t.music);
+        tick();
+      }
+
+      /* ---------- countdown ---------- */
+      var WEDDING = new Date('2027-02-15T16:30:00+05:30').getTime();
+      var DIGITS = '०१२३४५६७८९';
+      function mrNum(n) { return String(n).replace(/\d/g, function (d) { return DIGITS[d]; }); }
+      function tick() {
+        var left = WEDDING - Date.now();
+        var mr = Core.lang === 'mr';
+        var out;
+        if (left <= 0) {
+          out = left > -8 * 3600e3
+            ? (mr ? 'आज शुभविवाह!' : 'The celebration is today!')
+            : (mr ? 'आपल्या आशीर्वादाबद्दल धन्यवाद' : 'Thank you for your blessings');
+        } else {
+          var m = Math.floor(left / 60e3);
+          var d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60;
+          if (mr) {
+            out = (d ? mrNum(d) + ' दिवस · ' : '') + mrNum(h) + ' तास · ' + mrNum(mi) + ' मि. बाकी';
+          } else {
+            out = (d ? d + (d === 1 ? ' day · ' : ' days · ') : '') + h + (h === 1 ? ' hr · ' : ' hrs · ') + mi + ' min to go';
+          }
+        }
+        $('countdown').textContent = out;
+      }
+      setInterval(tick, 20000);
+      Core.on('content', labels);
+      labels();
+
+      /* ---------- falling petals (marigold, rose, jasmine) ---------- */
+      function petalImage(c1, c2, vein) {
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 26">' +
+          '<defs><radialGradient id="g" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></radialGradient></defs>' +
+          '<path d="M10 1C17 6 18.5 16 10 25C1.5 16 3 6 10 1Z" fill="url(#g)"/>' +
+          '<path d="M10 4C10.6 10 10.6 16 10 22" stroke="' + vein + '" stroke-width="0.7" fill="none" opacity="0.5"/></svg>';
+        return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+      }
+      var PETALS = [
+        [petalImage('#ffc04d', '#e8840f', '#b85d07'), 0.45],
+        [petalImage('#e0474f', '#9c1c2a', '#6e1019'), 0.35],
+        [petalImage('#fffdf6', '#ecdcbc', '#c9b48c'), 0.2]
+      ];
+      function pickPetal() {
+        var r = Math.random();
+        for (var i = 0; i < PETALS.length; i++) { if ((r -= PETALS[i][1]) <= 0) return PETALS[i][0]; }
+        return PETALS[0][0];
+      }
+      var petalsOn = false;
+      function startPetals() {
+        if (petalsOn || reduce) return;
+        petalsOn = true;
+        var layer = $('petalsLayer');
+        var n = window.innerWidth < 600 ? 11 : 16;
+        for (var i = 0; i < n; i++) {
+          var p = document.createElement('span');
+          p.className = 'petal';
+          p.style.left = (Math.random() * 100).toFixed(1) + '%';
+          p.style.setProperty('--dx', ((Math.random() - 0.5) * 140).toFixed(0) + 'px');
+          p.style.animationDuration = (11 + Math.random() * 8).toFixed(1) + 's';
+          p.style.animationDelay = (i * 1.1 + Math.random() * 2).toFixed(1) + 's';
+          var leaf = document.createElement('i');
+          var size = 9 + Math.random() * 7;
+          leaf.style.width = size.toFixed(1) + 'px';
+          leaf.style.height = (size * 1.3).toFixed(1) + 'px';
+          leaf.style.backgroundImage = pickPetal();
+          leaf.style.opacity = (0.7 + Math.random() * 0.25).toFixed(2);
+          leaf.style.animationDuration = (2.2 + Math.random() * 1.8).toFixed(2) + 's';
+          leaf.style.animationDelay = (-Math.random() * 3).toFixed(2) + 's';
+          p.appendChild(leaf);
+          layer.appendChild(p);
+        }
+        requestAnimationFrame(function () { layer.classList.add('on'); });
+      }
+      Core.on('opened', startPetals);
+
+      /* ---------- music ---------- */
+      // music.mp3 is played through Web Audio so it loops without a gap: the
+      // silence at both ends is trimmed and each pass crossfades into the next.
+      // Fallbacks: a plain looping <audio> (e.g. when the page is opened from a
+      // file, where fetch is blocked), then the built-in Bhupali tune.
+      var Music = (function () {
+        var on = false, ctx = null, master = null, echo = null;
+        var mode = 'synth';            // 'loop' (the song, seamless), 'element' (plain <audio>) or 'synth'
+        var VOL = { loop: 0.32, synth: 0.22 };
+        var song = null, el = null;
+        var timer = 0, nextT = 0, idx = 0, loopAt = 0, voices = [];
+
+        // Raag Bhupali (Sa Re Ga Pa Dha) in D, plucked over a tanpura drone.
+        var SA = 293.66, BEAT = 0.42;
+        var NOTE = { p: -5, d: -3, S: 0, R: 2, G: 4, P: 7, D: 9, s: 12, r: 14 };
+        var TUNE = ('G R S d S R G - P G D P G R S - G P D s D P G R S R G P G - - - ' +
+                    'P D s r s D P G D P G R S R G - G R S d p d S - S - - - - - - -').split(' ');
+        var DRONE = [SA * 0.75, SA, SA, SA / 2];
+
+        function setup() {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = 0;
+          master.connect(ctx.destination);
+          var delay = ctx.createDelay(1);
+          delay.delayTime.value = BEAT * 0.75;
+          var fb = ctx.createGain();
+          fb.gain.value = 0.3;
+          var lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 2200;
+          echo = ctx.createGain();
+          echo.gain.value = 0.45;
+          echo.connect(delay); delay.connect(lp); lp.connect(fb); fb.connect(delay); lp.connect(master);
+          return true;
+        }
+
+        /* ----- the song ----- */
+        var XFADE = 1.2;   // seconds each pass overlaps the next
+        var FADE_IN = new Float32Array(64), FADE_OUT = new Float32Array(64);
+        for (var i = 0; i < 64; i++) {   // equal-power curves: no dip in loudness at the join
+          FADE_IN[i] = Math.sin(i / 63 * Math.PI / 2);
+          FADE_OUT[i] = Math.cos(i / 63 * Math.PI / 2);
+        }
+        function trimmed(buf) {
+          var n = buf.length, a = n, b = 0, c, k, d;
+          for (c = 0; c < buf.numberOfChannels; c++) {
+            d = buf.getChannelData(c);
+            for (k = 0; k < a; k++) if (Math.abs(d[k]) > 0.004) { a = k; break; }
+            for (k = n - 1; k > b; k--) if (Math.abs(d[k]) > 0.004) { b = k; break; }
+          }
+          if (b <= a) { a = 0; b = n - 1; }
+          var start = Math.max(0, a / buf.sampleRate - 0.01);
+          var end = Math.min(buf.duration, b / buf.sampleRate + 0.01);
+          return { buf: buf, start: start, len: end - start };
+        }
+        function loadSong() {
+          if (!window.fetch || !ctx) return useElement();
+          fetch('music.mp3').then(function (r) {
+            if (!r.ok) throw new Error('no music.mp3');
+            return r.arrayBuffer();
+          }).then(function (data) {
+            return new Promise(function (res, rej) { ctx.decodeAudioData(data, res, rej); });
+          }).then(function (buf) {
+            song = trimmed(buf);
+            switchTo('loop');
+          }).catch(useElement);
+        }
+        function useElement() {
+          el = new Audio();
+          el.loop = true;
+          el.preload = 'auto';
+          el.volume = VOL.loop;
+          el.addEventListener('canplay', function ready() {
+            el.removeEventListener('canplay', ready);
+            if (mode === 'synth') switchTo('element');
+          });
+          el.src = 'music.mp3';
+        }
+        function songPass(t) {
+          var x = Math.min(XFADE, song.len / 4);
+          var src = ctx.createBufferSource();
+          src.buffer = song.buf;
+          var g = ctx.createGain();
+          g.gain.value = 0;
+          g.gain.setValueCurveAtTime(FADE_IN, t, x);
+          g.gain.setValueCurveAtTime(FADE_OUT, t + song.len - x, x);
+          src.connect(g);
+          g.connect(master);
+          src.start(t, song.start, song.len);
+          voices.push(src);
+          src.onended = function () { var j = voices.indexOf(src); if (j >= 0) voices.splice(j, 1); };
+          return t + song.len - x;   // the next pass starts as this one fades out
+        }
+
+        /* ----- the built-in tune ----- */
+        function pluck(t, f, vel) {
+          var g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(vel, t + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+          [[1, 'sine', 1], [2.003, 'triangle', 0.22], [3.01, 'sine', 0.07]].forEach(function (hm) {
+            var o = ctx.createOscillator();
+            o.type = hm[1];
+            o.frequency.value = f * hm[0];
+            var hg = ctx.createGain();
+            hg.gain.value = hm[2];
+            o.connect(hg); hg.connect(g);
+            o.start(t); o.stop(t + 2.5);
+          });
+          g.connect(master); g.connect(echo);
+        }
+        function drone(t, f) {
+          var lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.Q.value = 0.7;
+          lp.frequency.setValueAtTime(1600, t);
+          lp.frequency.exponentialRampToValueAtTime(450, t + 3);
+          var g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.03, t + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 4.2);
+          [1, 1.003].forEach(function (k) {
+            var o = ctx.createOscillator();
+            o.type = 'sawtooth';
+            o.frequency.value = f * k;
+            o.connect(lp);
+            o.start(t); o.stop(t + 4.3);
+          });
+          lp.connect(g); g.connect(master);
+        }
+
+        /* ----- scheduling: a little ahead of time, so nothing stutters ----- */
+        function tick() {
+          var now = ctx.currentTime;
+          if (mode === 'loop') {
+            if (loopAt < now) loopAt = now + 0.05;
+            while (loopAt < now + 1.5) loopAt = songPass(loopAt);
+          } else if (mode === 'synth') {
+            if (nextT < now) nextT = now + 0.05;
+            while (nextT < now + 0.35) {
+              var n = TUNE[idx % TUNE.length];
+              if (n !== '-') pluck(nextT, SA * Math.pow(2, NOTE[n] / 12), 0.15 + Math.random() * 0.03);
+              if (idx % 2 === 0) drone(nextT, DRONE[(idx / 2) % 4]);
+              idx++;
+              nextT += BEAT;
+            }
+          }
+        }
+        function ramp(v, secs) {
+          var t = ctx.currentTime;
+          master.gain.cancelScheduledValues(t);
+          master.gain.setValueAtTime(master.gain.value, t);
+          master.gain.linearRampToValueAtTime(v, t + secs);
+        }
+        function clearAll() {
+          clearInterval(timer);
+          timer = 0;
+          voices.slice().forEach(function (v) { try { v.stop(); } catch (e) {} });
+          voices = [];
+          if (el) el.pause();
+        }
+        function start() {
+          if (mode === 'element') { el.play().catch(function () {}); return; }
+          if (!ctx) return;
+          if (ctx.state !== 'running') ctx.resume();
+          if (!timer) {
+            nextT = loopAt = ctx.currentTime + 0.1;
+            timer = setInterval(tick, 90);
+            tick();
+          }
+          ramp(VOL[mode], mode === 'loop' ? 1.5 : 2.5);
+        }
+        function switchTo(m) {
+          if (on) clearAll();
+          mode = m;
+          if (on) start();
+        }
+        function play() {
+          on = true;
+          start();
+        }
+        function stop() {
+          on = false;
+          if (el) el.pause();
+          if (!ctx) return;
+          ramp(0, 0.5);
+          setTimeout(function () {
+            if (on) return;
+            clearAll();
+            ctx.suspend();
+          }, 650);
+        }
+        // Quiet while the guest is in another app or tab.
+        document.addEventListener('visibilitychange', function () {
+          if (!on) return;
+          if (document.hidden) { if (el) el.pause(); if (ctx) ctx.suspend(); }
+          else if (mode === 'element') el.play().catch(function () {});
+          else if (ctx) ctx.resume();
+        });
+
+        setup();
+        loadSong();
+        // A new audio context may report 'suspended' for a moment, so this is
+        // asked when the page is ready to open, not at load.
+        function canAutoplay() { return !!ctx && ctx.state === 'running'; }
+        return { play: play, stop: stop, canAutoplay: canAutoplay, isOn: function () { return on; }, mode: function () { return mode; } };
+      })();
+
+      var btn = $('musicBtn');
+      var chosen = false;   // the guest pressed the music button themselves
+      function showMusic() { btn.setAttribute('aria-pressed', Music.isOn() ? 'true' : 'false'); }
+      btn.addEventListener('click', function () {
+        chosen = true;
+        if (Music.isOn()) Music.stop(); else Music.play();
+        showMusic();
+      });
+      // The first tap anywhere starts the music (phones allow sound only after a tap).
+      // Music by default: straight away where the browser allows it, otherwise
+      // the scroll waits rolled up and the guest's first tap starts it.
+      Core.waitForTap = function () { return !Music.canAutoplay(); };
+      var hint = $('tapHint');
+      Core.on('waiting', function () { hint.classList.add('show'); });
+      Core.on('opening', function () { hint.classList.remove('show'); });
+      Core.on('ready', function () {
+        if (Music.canAutoplay() && !chosen) { Music.play(); showMusic(); }
+      });
+
+      function firstTap(e) {
+        ['click', 'touchend', 'keydown'].forEach(function (ev) { document.removeEventListener(ev, firstTap, true); });
+        if (chosen || (e.target.closest && e.target.closest('#musicBtn'))) return;
+        Music.play();
+        showMusic();
+      }
+      ['click', 'touchend', 'keydown'].forEach(function (ev) { document.addEventListener(ev, firstTap, true); });
     })();
   </script>
   <script>
@@ -1559,21 +2369,26 @@
           var r = el.getBoundingClientRect();
           bands.push([(r.top - oy - 14) / H, (r.bottom - oy + 14) / H]);
         }
+        function paintBlock(container) {
+          Array.prototype.forEach.call(container.children, function (el) {
+            if (el.tagName === 'P') {
+              paintText(k, el, ox, oy);
+            } else {
+              el.querySelectorAll('svg').forEach(function (svg) { paintSvgAt(k, svg, ox, oy, 0.85); });
+              el.querySelectorAll('p').forEach(function (p) { paintText(k, p, ox, oy); });
+            }
+            band(el);
+          });
+        }
+        var topBlock = document.getElementById('displayTop');
+        if (topBlock.style.display !== 'none') paintBlock(topBlock);
         var title = document.getElementById('displayTitle');
         paintText(k, title, ox, oy, 'rgba(255, 245, 224, 0.55)');
         band(title);
         var divider = sheet.querySelector('.scroll-divider');
         paintSvgAt(k, divider, ox, oy, 0.8);
         band(divider);
-        Array.prototype.forEach.call(document.getElementById('displayBody').children, function (el) {
-          if (el.tagName === 'P') {
-            paintText(k, el, ox, oy);
-          } else {
-            el.querySelectorAll('svg').forEach(function (svg) { paintSvgAt(k, svg, ox, oy, 0.85); });
-            el.querySelectorAll('p').forEach(function (p) { paintText(k, p, ox, oy); });
-          }
-          band(el);
-        });
+        paintBlock(document.getElementById('displayBody'));
         var sigWrap = document.getElementById('displaySignatureWrap');
         if (sigWrap.style.display !== 'none') {
           paintText(k, document.getElementById('displaySignature'), ox, oy);
@@ -1703,7 +2518,7 @@
         scene.add(new THREE.AmbientLight(0x4a3a2a, 0.8));
 
         /* ----- parchment ----- */
-        var MAXB = 12;
+        var MAXB = 20;
         var uniforms = {
           uPaper: { value: null }, uInk: { value: null },
           uHalf: { value: 0 }, uDrop: { value: 0.01 }, uR: { value: 30 },
@@ -1892,6 +2707,8 @@
         Core.on('opened', function () { ink.close = -1; ink.open = performance.now(); });
         Core.on('closing', function () { ink.open = -1; ink.close = performance.now(); ink.from = uniforms.uAlpha.value.slice(); });
         Core.on('content', function () { rebuild(); });
+        Core.on('inkout', function () { ink.open = -1; ink.close = performance.now(); ink.from = uniforms.uAlpha.value.slice(); });
+        Core.on('inkin', function () { ink.close = -1; ink.open = performance.now(); });
         function inkFrame(now) {
           var al = uniforms.uAlpha.value;
           if (ink.open >= 0) {
