@@ -2783,7 +2783,7 @@
           if (beta0 === null) beta0 = e.beta;
           beta0 += (e.beta - beta0) * 0.015;
           tilt.tp = BASE + clamp((e.beta - beta0) * 1.1, -22, 22);
-          tilt.ty = clamp((e.gamma || 0) * 0.9, -30, 30);
+          tilt.ty = clamp((e.gamma || 0) * 1.3, -36, 36);   // turning the phone left/right turns the scroll
           lastInput = performance.now();
           setMode('gyro');
         });
@@ -2830,7 +2830,9 @@
           tilt.p += (tilt.tp - tilt.p) * 0.07;
           tilt.y += (tilt.ty - tilt.y) * 0.07;
           group.rotation.x = -tilt.p * DEG;
-          group.rotation.y = tilt.y * yawK * DEG;
+          // Phone motion turns it further than mouse or drag (up to about 29 degrees);
+          // the knobs still stay on screen at that angle.
+          group.rotation.y = tilt.y * (tilt.mode === 'gyro' ? Math.max(yawK, 0.8) : yawK) * DEG;
 
           var fl = 1 + 0.04 * Math.sin(now * 0.0031) + 0.025 * Math.sin(now * 0.0117);   // candle flicker
           key.intensity = 1.25 * fl;
