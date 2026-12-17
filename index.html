@@ -406,6 +406,9 @@
     .side-filigree.right { right: 12px; transform: scaleX(-1); }
     .side-filigree.ornament.upper.right { transform: scaleX(-1); }
     .side-filigree.ornament.lower.right { transform: scale(-1, -1); }
+    /* Phone only: a third ornament in the centre and a second small piece. */
+    .side-filigree.ornament.centre,
+    .side-filigree.middle.second { display: none; }
 
     @media (max-width: 600px) {
       .side-filigree { --sf: 22px; }
@@ -414,6 +417,20 @@
       .side-filigree.middle { --mid: 46px; }
       .side-filigree.middle.left { left: 5px; }
       .side-filigree.middle.right { right: 5px; }
+
+      /* Three ornaments down each side (top, centre, bottom) with a small
+         piece centred in each of the two gaps; --oh leaves those gaps room. */
+      .side-filigree { --oh: min(calc(var(--sf) * 471.4 / 60), calc((100% - 144px) / 3)); }
+      .side-filigree.ornament { height: var(--oh); }
+      .side-filigree.ornament.centre { display: block; top: 50%; transform: translateY(-50%); }
+      .side-filigree.ornament.centre.right { transform: translateY(-50%) scaleX(-1); }
+      .side-filigree.middle { top: calc(8px + var(--oh) / 4 + 25%); }
+      .side-filigree.middle.second {
+        display: block;
+        top: calc(100% - 8px - var(--oh) / 4 - 25%);
+        transform: scaleY(-1);
+      }
+      .side-filigree.middle.second.right { transform: scale(-1, -1); }
     }
 
     /* ================= CALLIGRAPHY TEXT ================= */
@@ -812,10 +829,14 @@
           <svg class="side-filigree rule left" aria-hidden="true"><use href="#side-rule-svg" /></svg>
           <svg class="side-filigree rule right" aria-hidden="true"><use href="#side-rule-svg" /></svg>
           <svg class="side-filigree ornament upper left" aria-hidden="true"><use href="#side-ornament-svg" /></svg>
+          <svg class="side-filigree ornament centre left" aria-hidden="true"><use href="#side-ornament-svg" /></svg>
           <svg class="side-filigree ornament lower left" aria-hidden="true"><use href="#side-ornament-svg" /></svg>
           <svg class="side-filigree middle left" aria-hidden="true"><use href="#side-middle-svg" /></svg>
+          <svg class="side-filigree middle second left" aria-hidden="true"><use href="#side-middle-svg" /></svg>
           <svg class="side-filigree middle right" aria-hidden="true"><use href="#side-middle-svg" /></svg>
+          <svg class="side-filigree middle second right" aria-hidden="true"><use href="#side-middle-svg" /></svg>
           <svg class="side-filigree ornament upper right" aria-hidden="true"><use href="#side-ornament-svg" /></svg>
+          <svg class="side-filigree ornament centre right" aria-hidden="true"><use href="#side-ornament-svg" /></svg>
           <svg class="side-filigree ornament lower right" aria-hidden="true"><use href="#side-ornament-svg" /></svg>
 
           <article class="scroll-content" id="scrollContent">
@@ -1522,7 +1543,7 @@
         sheet.querySelectorAll('.side-filigree').forEach(function (f) {
           paintSvgAt(g, f, ox, oy, f.classList.contains('middle') ? 0.55 : 0.74, {
             mirror: f.classList.contains('right'),
-            flip: f.classList.contains('lower')
+            flip: f.classList.contains('lower') || f.classList.contains('second')
           });
         });
 
